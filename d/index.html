@@ -509,7 +509,7 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
     <p class="note" id="mMsg" aria-live="polite"></p>
   </div>
 </div>
-  <p class="note compliance">大学生による提案です。大正製薬の公式ページではありません。診断は楽しむためのもので、効果や効能を示すものではありません。提案はイメージ案です。商品の成分・分類は、パッケージや公式サイトで確認してください。</p>
+  <p class="note compliance">大学生による提案です。大正製薬の公式ページではありません。診断は楽しむためのもので、効果や効能を示すものではありません。提案はイメージ案です。商品の成分・分類は、パッケージや公式サイトで確認してください。キャップを開ける音は、リポビタンD公式X(@Lipod_taisho)の動画の音を使っています。</p>
 </div>
 
 <script>
@@ -1276,8 +1276,16 @@ function burst(ctx, t, dur, type, freq, q, gain){
   const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + .003); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
   s.connect(f); f.connect(g); g.connect(ctx.destination); s.start(t); s.stop(t + dur + .05); return [f,g];
 }
+// キャップを開ける音: リポビタンD公式Xの動画の音(パキパキ→ポン)を切り出したもの。読めないときは合成音
+const openSnd = (() => { try { const a = new Audio('../snd/open.mp3'); a.preload = 'auto'; return a; } catch(e){ return null; } })();
 function playOpen(){
   if (!soundOn) return;
+  if (openSnd && !openSnd.error){
+    try { openSnd.currentTime = 0; const pr = openSnd.play(); if (pr && pr.catch) pr.catch(() => playOpenSynth()); return; } catch(e){}
+  }
+  playOpenSynth();
+}
+function playOpenSynth(){
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     if (actx.state === 'suspended') actx.resume();
