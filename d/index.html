@@ -165,11 +165,24 @@ textarea.cp{width:100%;min-height:150px;font:inherit;font-size:13px;background:v
 .card .cx{display:flex;flex-direction:column;gap:2px;min-width:0}
 .sub{font-size:14px;border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
 .sub b{font-weight:700}
-.pt{overflow-x:auto;margin-top:22px}
-.pt table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
-.pt th,.pt td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
-.pt th{font-size:12px;color:var(--muted)}
-.pt td:first-child{font-weight:700;white-space:nowrap}
+.pt{margin-top:26px}
+.pt .zh{font-family:var(--display);font-weight:400;font-size:24px;margin:0 0 4px}
+.zgrp{margin-top:18px}
+.zgrp h4{margin:0 0 10px;font-size:14px;font-weight:700;color:#fff;background:#1B3F8F;display:inline-block;padding:4px 12px;border-radius:999px}
+.zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.zc{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;font:inherit;color:var(--ink);padding:0;cursor:pointer}
+.zc:hover{border-color:var(--accent)}
+.zc.me{border:2px solid var(--accent);box-shadow:0 0 0 3px var(--soft)}
+.zc .zi{background:#fff;height:150px;display:flex;align-items:center;justify-content:center;padding:12px;position:relative}
+.zc .zi img{max-height:100%;max-width:100%;object-fit:contain}
+.zc .zme{position:absolute;top:8px;left:8px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.zc .zb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.zc .zn{font-weight:700;font-size:16px;line-height:1.3;display:flex;flex-direction:column}.zc .zn small{font-size:11px;font-weight:700;color:var(--muted)}
+.zc .zk{align-self:flex-start;font-size:11px;font-weight:700;padding:1px 8px;border-radius:4px;border:1px solid}
+.zc .zk.q{color:#1B3F8F;border-color:#1B3F8F}.zc .zk.f{color:#9A6B00;border-color:#C99A2E}
+.zc .zf{font-size:12px;color:var(--muted);line-height:1.5}
+.zc .zt{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;font-weight:700}
+.zc .zt span.ch{width:22px;height:33px;flex:0 0 auto}.zc .zt span.ch svg{width:100%;height:100%;display:block}
 details.how{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
 details.how summary{cursor:pointer;font-weight:700}
 details.how ul{margin:8px 0 0;padding-left:1.2em}
@@ -380,7 +393,7 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
     </details>
     <section class="share">
       <h3>結果を友達に共有</h3>
-      <div class="sprev"><img id="sPrevImg" alt="あなたのキャラクターの共有画像"><div class="sx"><p>結果の画像と診断のリンクを、友達に送れます。</p></div></div>
+      <div class="sprev"><img id="sPrevImg" alt="あなたのキャラクターの共有画像"><div class="sx"><p>結果のリンクを友達に送れます。リンクを開くと、あなたのキャラのカードが表示されます。</p></div></div>
       <button class="primary sharebig" id="sShare" type="button">共有する</button>
       <p class="note" id="sShareNote" style="margin:0">スマホでは、LINE・Instagram・Xなど、入っているアプリから送り先を選べます。</p>
       <details class="smore" id="sMore"><summary>ほかの方法で共有</summary>
@@ -406,7 +419,7 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
     <h2 style="font-family:var(--display);font-weight:400;font-size:24px;margin-bottom:6px">16タイプ一覧</h2>
     <p class="note" style="margin:0 0 14px">タイプを選ぶと提案の詳細が開きます。</p>
     <div class="grid" id="grid"></div>
-    <div class="pt"><h3 style="font-size:16px;margin-bottom:6px">リポビタン図鑑(16タイプ×16種類)</h3><p class="zukan">自分や友達のタイプの相棒をチェック。</p><table><thead><tr><th>商品</th><th>相棒になるタイプ</th><th>特徴</th></tr></thead><tbody id="ptb"></tbody></table></div>
+    <div class="pt" id="zukanTop"><h3 class="zh">リポビタン図鑑</h3><p class="zukan">16タイプの相棒になる、16種類のリポビタン。商品をタップすると、そのタイプの結果が見られます。</p><div id="ptb"></div></div>
     <details class="how" style="margin-top:16px"><summary>商品の選び方の考え方</summary><ul>
       <li>「あなたの相棒」は、16タイプに1本ずつ、16種類のリポビタンを割り当てています。一気型(A)は成分が多めのもの、コツコツ型(B)は毎日続けやすいもの(低カロリー・ゼリー)、みんな型(T)は配りやすいもの・運動シーン向けを中心にしています</li>
       <li>「今夜はこれ」は、最後の4問の答えから、コンビニで見つかった種類(店頭調査・2026年11月)の中で選んでいます</li>
@@ -905,13 +918,9 @@ function setupShare(){
   if (!navigator.share) $('sShareNote').textContent = 'パソコンでは「共有する」で結果のURLをコピーします。スマホで開くと、LINE・Instagram・Xなどから送り先を選べます。';
   $('sShare').addEventListener('click', async () => {
     const code = lastCode, s = shareTexts(code), url = typeUrl(code);
-    const file = shareBlob ? new File([shareBlob], 'fight-type16.png', {type:'image/png'}) : null;
     try {
-      if (file && navigator.canShare && navigator.canShare({files:[file]})) {
-        await navigator.share({files:[file], title:'FIGHT TYPE 16', text:s.line});
-        return;
-      }
-      if (navigator.share) { await navigator.share({title:'FIGHT TYPE 16', text:s.share, url:url}); return; }
+      // 画像は付けず、一言+結果のリンクだけを送る(リンクを貼るとキャラのカードが自動で表示される)
+      if (navigator.share) { await navigator.share({text:s.line}); return; }
     } catch(e){ if (e && e.name === 'AbortError') return; }
     // 共有メニューが使えないブラウザ(主にパソコン)では、ほかの方法を開いてURLをコピーする
     $('sMore').open = true;
@@ -1198,18 +1207,43 @@ $('couponBtn').addEventListener('click', () => {
 });
 $('retry').addEventListener('click', () => { show('intro'); });
 $('toAll').addEventListener('click', () => show('all'));
-$('toAll2').addEventListener('click', () => show('all'));
-$('toZukan').addEventListener('click', () => { show('all'); const z = document.querySelector('#all .pt'); if (z) z.scrollIntoView({block:'start'}); });
+$('toAll2').addEventListener('click', () => { show('all'); markZukan(); });
+$('toZukan').addEventListener('click', () => { show('all'); markZukan(); const z = $('zukanTop'); if (z) z.scrollIntoView({block:'start'}); });
 $('backIntro').addEventListener('click', () => show('intro'));
+const ZGROUPS = [
+  ['リポビタンDシリーズ', ['リポビタンD','リポビタンDライト','リポビタンD11','リポビタンD8','リポビタンDスーパー','リポビタンDハイパー','リポビタンDプレミアム']],
+  ['糖類ゼロ・カフェインゼロ・風味', ['リポビタンZERO','リポビタンファイン','リポビタンフィール','リポビタンクール']],
+  ['リポビタンゼリー', ['リポビタンゼリー','リポビタンゼリーVC','リポビタンゼリー パフォーマンス']],
+  ['リポビタン Sports', ['リポビタンゼリー for Sports','リポビタンショット for Sports']]
+];
 function buildTable(){
-  const tb = $('ptb'); tb.innerHTML = '';
-  Object.keys(PR).forEach(name => {
-    const mains = Object.keys(M).filter(c => M[c][0] === name).map(c => T[c].n);
-    if (!mains.length) return;   // 図鑑には相棒の16種類だけを載せる
-    const tr = document.createElement('tr');
-    [name, mains.join('、'), PR[name][1]].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
-    tb.appendChild(tr);
+  const box = $('ptb'); box.innerHTML = '';
+  ZGROUPS.forEach(([g, names]) => {
+    const sec = document.createElement('section'); sec.className = 'zgrp';
+    const h = document.createElement('h4'); h.textContent = g; sec.appendChild(h);
+    const grid = document.createElement('div'); grid.className = 'zgrid';
+    names.forEach(name => {
+      const code = Object.keys(M).find(c => M[c][0] === name); if (!code) return;
+      const p = PR[name], b = document.createElement('button'); b.type = 'button'; b.className = 'zc'; b.dataset.code = code;
+      const zi = document.createElement('div'); zi.className = 'zi';
+      if (p[2]) { const im = document.createElement('img'); im.src = p[2]; im.alt = name; im.loading = 'lazy'; zi.appendChild(im); }
+      const me = document.createElement('span'); me.className = 'zme'; me.textContent = 'あなたの相棒'; me.hidden = true; zi.appendChild(me);
+      const zb = document.createElement('div'); zb.className = 'zb';
+      const n = document.createElement('div'); n.className = 'zn'; const sm = document.createElement('small'); sm.textContent = 'リポビタン'; n.append(sm, document.createTextNode(name.replace(/^リポビタン\s*/, '')));
+      const k = document.createElement('span'); k.className = 'zk ' + (p[4] === '指定医薬部外品' ? 'q' : 'f'); k.textContent = p[4];
+      const f = document.createElement('div'); f.className = 'zf'; f.textContent = p[1] + '(' + p[0] + ')';
+      const tt = document.createElement('div'); tt.className = 'zt';
+      const ch = document.createElement('span'); ch.className = 'ch'; ch.innerHTML = charaSVG(code);
+      const tn = document.createElement('span'); tn.textContent = T[code].n + 'の相棒';
+      tt.append(ch, tn); zb.append(n, k, f, tt); b.append(zi, zb);
+      b.addEventListener('click', () => showResult(code, false));
+      grid.appendChild(b);
+    });
+    sec.appendChild(grid); box.appendChild(sec);
   });
+}
+function markZukan(){
+  document.querySelectorAll('#ptb .zc').forEach(el => { const on = el.dataset.code === lastCode; el.classList.toggle('me', on); el.querySelector('.zme').hidden = !on; });
 }
 resetScore(); buildGrid(); buildTable(); setupShare();
 $('brandHome').addEventListener('click', () => { if (typeof ans !== 'undefined') ans = []; idx = 0; $('shareModal').hidden = true; show('intro'); });
