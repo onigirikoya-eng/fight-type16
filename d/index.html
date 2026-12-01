@@ -51,6 +51,47 @@
 @keyframes cflash{0%{opacity:1}100%{opacity:0}}
 @keyframes creveal{0%{transform:scale(.3) rotate(-12deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes cslam{0%{opacity:0;transform:scale(2.6)}100%{opacity:1;transform:scale(1)}}
+/* タイプ別の登場アニメ(まずは一点突破スナイパー) */
+#anim{position:fixed;inset:0;z-index:201;background:#0B1220;overflow:hidden;cursor:pointer;transition:opacity .35s ease}
+#anim.out{opacity:0}
+#anim svg.sc{position:absolute;inset:0;width:100%;height:100%}
+#anim .skip{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,.6)}
+#anim *{transform-box:fill-box}
+#anim .shake{animation:ashake .3s 1.55s linear both}
+#anim .who{transform-origin:center;animation:aslide .55s cubic-bezier(.2,1.2,.4,1) both}
+#anim .cap1{animation:afade .4s .2s both,afadeout .2s .75s forwards}
+#anim .scope{opacity:0;animation:ascope .8s .75s both}
+#anim .aim{animation:aaim .7s .8s cubic-bezier(.3,0,.2,1) both}
+#anim .lock{opacity:0;animation:ablink .25s 1.3s 2 forwards}
+#anim .ret{animation:aret .2s 1.3s both}
+#anim .mf{opacity:0;transform-origin:left center;animation:amf .18s 1.55s forwards}
+#anim .trc{stroke-dasharray:120;stroke-dashoffset:120;opacity:0;animation:atrc .25s 1.56s forwards}
+#anim .hole{opacity:0;transform-origin:center;animation:ahole .2s 1.66s both}
+#anim .ring{opacity:0;transform-origin:center;animation:aring .55s 1.66s ease-out forwards}
+#anim .ring.r2{animation-delay:1.74s}
+#anim .tgt{transform-origin:50% 100%;animation:atgt .5s 1.7s cubic-bezier(.3,0,.3,1.4) both}
+#anim .smk{opacity:0;animation:asmk 1.4s 1.7s ease-out forwards}
+#anim .fl{opacity:0;animation:aflash .35s 1.55s ease-out forwards}
+#anim .t1{opacity:0;transform-origin:center;animation:aslam .4s 2.0s cubic-bezier(.2,1.6,.4,1) both}
+#anim .t2{opacity:0;transform-origin:center;animation:aslam .4s 2.18s cubic-bezier(.2,1.6,.4,1) both}
+#anim .t0{opacity:0;animation:afade .3s 1.95s both}
+@keyframes aslide{0%{transform:translateX(-120%)}100%{transform:none}}
+@keyframes afade{from{opacity:0}to{opacity:1}}
+@keyframes afadeout{to{opacity:0}}
+@keyframes ascope{0%{opacity:0;transform:scale(1.4)}18%{opacity:1;transform:scale(1)}96%{opacity:1}100%{opacity:0}}
+@keyframes aaim{0%{transform:translate(-70px,50px)}35%{transform:translate(30px,-25px)}65%{transform:translate(-12px,10px)}85%{transform:translate(4px,-3px)}100%{transform:none}}
+@keyframes ablink{0%{opacity:1}50%{opacity:.2}100%{opacity:1}}
+@keyframes aret{to{stroke:#FF3B3B}}
+@keyframes amf{0%{opacity:1;transform:scale(.4)}60%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1)}}
+@keyframes atrc{0%{opacity:1;stroke-dashoffset:120}60%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ahole{from{opacity:0;transform:scale(2)}to{opacity:1;transform:scale(1)}}
+@keyframes aring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(2.6)}}
+@keyframes atgt{0%{transform:none}40%{transform:rotate(14deg)}100%{transform:rotate(6deg)}}
+@keyframes asmk{0%{opacity:.8;transform:translate(0,0)}100%{opacity:0;transform:translate(6px,-30px) scale(1.8)}}
+@keyframes aflash{0%{opacity:.9}100%{opacity:0}}
+@keyframes ashake{0%,100%{transform:none}20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,3px)}}
+@keyframes aslam{0%{opacity:0;transform:scale(2.8)}100%{opacity:1;transform:scale(1)}}
+.replay{position:relative;z-index:2;display:inline-block;margin:0 0 6px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:12px;cursor:pointer}
 .cnote{margin:-2px 0 0;font-size:12px;color:var(--muted);text-align:center}
 .login{border:1px solid var(--line,#D8DFE8);border-radius:12px;padding:16px;background:#F7F9FC;text-align:center;display:flex;flex-direction:column;gap:10px}
 .login .lh{font-weight:700;font-size:16px;margin:0}
@@ -403,10 +444,12 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
     <div class="lnav"><button class="ghost" id="modeBack" type="button">最初から</button><button class="primary" id="modeGo" type="button" disabled>結果を見る</button></div>
   </section>
 
+  <div id="anim" hidden aria-hidden="true"></div>
   <div id="cutin" hidden aria-hidden="true"><div class="rb"></div><div class="ray"></div><div class="fl"></div><p class="ctx">あなたのタイプは…</p><div class="cch" id="cutChara"></div><p class="cnm" id="cutName"></p><span class="skip">タップでスキップ</span></div>
   <section id="result" hidden>
     <div class="rhero">
       <p class="rlead">あなたの頑張り方は</p>
+      <button class="replay" id="replay" type="button">▶ 登場シーンをもう一度</button>
       <div class="bubble" id="rcname"></div>
       <div class="rcimg" id="rcimg"></div>
       <h2 class="rname" id="rname"></h2>
@@ -1252,9 +1295,89 @@ function playKyuin(){
     burst(actx, tr, .5, 'highpass', 3000, .7, .5);
   } catch(e){}
 }
+
+// タイプ別の登場アニメ。今は一点突破スナイパー(ASPR)だけ。ほかのタイプは虹色のカットイン
+function charaNest(code, x, y, w){
+  const h = w * 182 / 120;
+  return charaSVG(code).replace('<svg ', '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" ');
+}
+const ANIM = {
+  ASPR: {
+    dur: 3900,
+    svg: code => {
+      const c = CH[code].c, n = T[code].n;
+      // キャラ: x20 y200 幅170(1単位=1.4167px)。ライフルは胸の高さ y≈396
+      return '<svg class="sc" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><radialGradient id="abg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1D2B44"/><stop offset="1" stop-color="#070B14"/></radialGradient>' +
+      '<mask id="amask"><rect width="400" height="720" fill="#fff"/><circle cx="200" cy="330" r="150" fill="#000"/></mask>' +
+      '<clipPath id="aclip"><circle cx="200" cy="330" r="150"/></clipPath></defs>' +
+      '<g class="shake">' +
+        '<rect width="400" height="720" fill="url(#abg)"/>' +
+        '<path d="M0 470 H400" stroke="#2C3B55" stroke-width="2"/>' +
+        '<text class="cap1" x="200" y="150" text-anchor="middle" fill="#fff" font-size="22" style="font-family:var(--display)" letter-spacing="4">狙いは、ひとつ。</text>' +
+        // 的(遠く)
+        '<g class="tgt"><path d="M352 420 V470 M340 470 H364" stroke="#5B6877" stroke-width="4" stroke-linecap="round"/>' +
+          '<circle cx="352" cy="396" r="24" fill="#fff" stroke="#14202E" stroke-width="2"/><circle cx="352" cy="396" r="17" fill="'+c+'"/><circle cx="352" cy="396" r="10" fill="#fff"/><circle cx="352" cy="396" r="4.5" fill="'+c+'"/>' +
+          '<g class="hole"><circle cx="352" cy="396" r="4" fill="#14202E"/><path d="M352 396 l9 -7 M352 396 l-8 -8 M352 396 l10 6 M352 396 l-7 9" stroke="#14202E" stroke-width="1.6"/></g>' +
+          '<circle class="ring" cx="352" cy="396" r="14" fill="none" stroke="#FFE14A" stroke-width="3"/><circle class="ring r2" cx="352" cy="396" r="14" fill="none" stroke="#fff" stroke-width="2"/>' +
+        '</g>' +
+        // キャラ+ライフル
+        '<g class="who">' + charaNest(code, 20, 200, 170) +
+          '<g stroke="#14202E" stroke-width="2.5" stroke-linejoin="round">' +
+            '<path d="M44 392 L96 386 L100 404 L52 412 Z" fill="#6B4A2B"/>' +            // 銃床
+            '<rect x="96" y="386" width="120" height="16" rx="3" fill="#2B3442"/>' +       // 本体
+            '<rect x="214" y="391" width="48" height="7" rx="2" fill="#2B3442"/>' +         // 銃身
+            '<rect x="130" y="370" width="54" height="13" rx="6" fill="#1C222C"/><circle cx="184" cy="376.5" r="7" fill="#9FD6FF" stroke="#14202E"/>' + // スコープ
+            '<path d="M150 402 v14 h10 v-14" fill="#2B3442"/>' +
+          '</g>' +
+          '<g class="mf"><path d="M262 394 l30 -14 l-10 14 l30 0 l-30 6 l12 14 l-32 -14 Z" fill="#FFE14A" stroke="#FF8A1F" stroke-width="2"/></g>' +
+          '<circle class="smk" cx="268" cy="390" r="8" fill="#C9D2DE"/>' +
+        '</g>' +
+        '<line class="trc" x1="292" y1="394.5" x2="350" y2="396" stroke="#FFE14A" stroke-width="3" stroke-linecap="round"/>' +
+        // スコープのぞき
+        '<g class="scope">' +
+          '<g clip-path="url(#aclip)"><rect x="50" y="180" width="300" height="300" fill="#2A3A55"/>' +
+            '<g class="aim"><path d="M200 400 V520" stroke="#5B6877" stroke-width="10"/><circle cx="200" cy="330" r="96" fill="#fff" stroke="#14202E" stroke-width="4"/><circle cx="200" cy="330" r="70" fill="'+c+'"/><circle cx="200" cy="330" r="44" fill="#fff"/><circle cx="200" cy="330" r="18" fill="'+c+'"/></g>' +
+          '</g>' +
+          '<rect width="400" height="720" fill="#05080E" mask="url(#amask)"/>' +
+          '<circle cx="200" cy="330" r="150" fill="none" stroke="#14202E" stroke-width="10"/>' +
+          '<g class="ret" stroke="#14202E" stroke-width="2.5"><path d="M50 330 H180 M220 330 H350 M200 180 V310 M200 350 V480"/><circle cx="200" cy="330" r="22" fill="none"/></g>' +
+          '<text class="lock" x="200" y="520" text-anchor="middle" fill="#FF3B3B" font-size="20" style="font-family:var(--display)" letter-spacing="6">LOCK ON</text>' +
+        '</g>' +
+        // タイプ名
+        '<text class="t0" x="200" y="540" text-anchor="middle" fill="#C9D2DE" font-size="15" style="font-family:var(--body)" letter-spacing="3">あなたの頑張り方は</text>' +
+        '<text class="t1" x="200" y="600" text-anchor="middle" fill="#fff" font-size="52" style="font-family:var(--display)" stroke="'+c+'" stroke-width="3" paint-order="stroke">'+n.slice(0,4)+'</text>' +
+        '<text class="t2" x="200" y="664" text-anchor="middle" fill="#fff" font-size="52" style="font-family:var(--display)" stroke="'+c+'" stroke-width="3" paint-order="stroke">'+n.slice(4)+'</text>' +
+      '</g>' +
+      '<rect class="fl" width="400" height="720" fill="#fff"/>' +
+      '</svg><span class="skip">タップでスキップ</span>';
+    },
+    sound: () => {
+      const t0 = actx.currentTime + .02, out = actx.createGain(); out.gain.value = .9; out.connect(actx.destination);
+      const tone = (t, f, d, type, g0) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(g0, t + .005); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .02); return o; };
+      burst(actx, t0, .25, 'bandpass', 900, .8, .12);                     // スッ(登場)
+      burst(actx, t0 + .85, .03, 'highpass', 3000, 1, .5); burst(actx, t0 + .95, .04, 'bandpass', 1800, 4, .45); // カチャ
+      tone(t0 + 1.3, 1800, .07, 'sine', .25); tone(t0 + 1.42, 1800, .07, 'sine', .25);   // ピピッ
+      burst(actx, t0 + 1.55, .35, 'lowpass', 1600, .7, 1); burst(actx, t0 + 1.55, .06, 'highpass', 2500, .7, .8); // バン
+      const th = tone(t0 + 1.55, 90, .35, 'sine', .9); th.frequency.setValueAtTime(140, t0 + 1.55); th.frequency.exponentialRampToValueAtTime(45, t0 + 1.9);
+      tone(t0 + 1.68, 2600, .25, 'triangle', .18); tone(t0 + 1.68, 3900, .18, 'triangle', .1);  // カーン(命中)
+      const dn = tone(t0 + 2.0, 70, .6, 'sine', .8); dn.frequency.exponentialRampToValueAtTime(40, t0 + 2.6); burst(actx, t0 + 2.0, .3, 'lowpass', 600, .7, .5); // ドン
+      burst(actx, t0 + 2.18, .25, 'lowpass', 700, .7, .4);
+    }
+  }
+};
+let animTimers = [];
+function playAnim(code){
+  const a = ANIM[code], el = $('anim'); animTimers.forEach(clearTimeout); animTimers = [];
+  el.innerHTML = a.svg(code); el.className = ''; el.hidden = false;
+  if (soundOn){ try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); a.sound(); } catch(e){} }
+  const end = () => { animTimers.forEach(clearTimeout); el.classList.add('out'); animTimers = [setTimeout(() => { el.hidden = true; el.className = ''; el.innerHTML = ''; }, 360)]; };
+  animTimers.push(setTimeout(end, a.dur)); el.onclick = end;
+}
 let cutTimers = [];
 function cutIn(code){
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (ANIM[code]) return playAnim(code);
   const el = $('cutin'); cutTimers.forEach(clearTimeout); cutTimers = [];
   $('cutChara').innerHTML = charaSVG(code); $('cutName').textContent = T[code].n;
   el.className = ''; el.hidden = false; void el.offsetWidth; el.className = 'p1';
@@ -1333,6 +1456,7 @@ $('couponBtn').addEventListener('click', () => {
   $('lgoBtn').addEventListener('click', () => { loggedIn = true; giveCoupon(false); });
   $('lnewBtn').addEventListener('click', () => { loggedIn = true; giveCoupon(true); });
 });
+$('replay').addEventListener('click', () => { if (lastCode) cutIn(lastCode); });
 $('retry').addEventListener('click', () => { show('intro'); });
 $('toAll').addEventListener('click', () => show('all'));
 $('toAll2').addEventListener('click', () => { show('all'); markZukan(); });
