@@ -24,6 +24,15 @@
 .ticket b{font-family:var(--display);font-weight:400;font-size:30px;display:block;line-height:1.2}
 .ticket.win{background:#FFE9A8;border-style:solid}
 .ticket small{display:block;font-size:11px;color:#6b5a2a;margin-top:6px}
+.cnote{margin:-2px 0 0;font-size:12px;color:var(--muted);text-align:center}
+.login{border:1px solid var(--line,#D8DFE8);border-radius:12px;padding:16px;background:#F7F9FC;text-align:center;display:flex;flex-direction:column;gap:10px}
+.login .lh{font-weight:700;font-size:16px;margin:0}
+.login .lp{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
+.login .lgo{display:block;width:100%;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:700;background:#1B3F8F;color:#fff;cursor:pointer}
+.login .lnew{display:block;width:100%;border:1px solid #1B3F8F;border-radius:10px;padding:11px;font:inherit;font-weight:700;background:#fff;color:#1B3F8F;cursor:pointer}
+.login .lperk{font-size:12.5px;margin:0;text-align:left;padding-left:1.2em}
+.login .lperk li{margin:2px 0}
+.loggedin{font-size:12px;color:#1B3F8F;font-weight:700;text-align:center;margin:0 0 6px}
 .prod .lab2{font-size:12px;color:var(--muted)}
 .gbot{width:100%;height:100%;display:block}
 .zukan{font-size:12px;color:var(--muted);margin:6px 0 0}
@@ -400,7 +409,8 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
           <div class="ph" id="timgw"></div>
           <div class="tx"><h3 class="tn" id="tname"></h3><p class="why" id="twhy"></p><span class="where" id="twhere"></span></div>
         </div>
-        <button class="coupon" id="couponBtn" type="button">クーポンを受け取る(見本)</button>
+        <button class="coupon" id="couponBtn" type="button">大正製薬IDでログインしてクーポンを受け取る</button>
+        <p class="cnote" id="couponNote">IDがない人も、その場で無料登録できます(見本)</p>
         <div id="couponOut" aria-live="polite"></div>
       </div>
     </div>
@@ -1136,12 +1146,13 @@ function showResult(code, withMeters){
   });
   if (!PR[pm[0]][3]){ const n = document.createElement('p'); n.className = 'note'; n.style.margin = '0'; n.textContent = pm[0] === 'リポビタンクール' ? 'セブン‐イレブン・ファミリーマート・ローソンで取り扱い(夏向けの商品のため、時期によって店頭にない場合あり)' : 'ドラッグストア・公式通販で取り扱い(プロトタイプのためリンクは未設定)'; bx.prepend(n); }
   const tb = $('todayBox'), hasMode = withMeters && Object.keys(mode).length === MODE_QS.length;
-  tb.hidden = !hasMode; $('couponOut').innerHTML = ''; $('couponBtn').hidden = false;
+  tb.hidden = !hasMode; $('couponOut').innerHTML = ''; $('couponBtn').hidden = false; $('couponNote').hidden = false;
   if (hasMode){
     const [tn, tw, sleepy] = todayPick(mode); todayName = tn;
     $('tname').textContent = tn; $('twhy').textContent = '今日のモードから選んだ、' + tw;
     $('tlab').textContent = sleepy ? '寝る前ならこれ(ドラッグストア・公式通販)' : '今夜はこれ(近くのコンビニで買える)';
-    $('couponBtn').hidden = !!sleepy;
+    $('couponBtn').hidden = !!sleepy; $('couponNote').hidden = !!sleepy;
+    $('couponBtn').textContent = loggedIn ? 'クーポンを受け取る(ログイン中・見本)' : '大正製薬IDでログインしてクーポンを受け取る';
     $('twhere').textContent = PR[tn][0] + ' / ' + PR[tn][4] + '。' + (sleepy ? 'カフェインゼロの種類はコンビニでは見つからなかったため、クーポンの対象外(店頭調査より)' : 'コンビニ4店中' + STORE[tn] + '店で確認(店頭調査・2026年11月)');
     prodPic($('timgw'), tn);
   }
@@ -1229,11 +1240,26 @@ $('start').addEventListener('click', () => {
 });
 $('modeBack').addEventListener('click', () => { show('intro'); });
 $('modeGo').addEventListener('click', () => { showResult(pendingCode, true); });
-$('couponBtn').addEventListener('click', () => {
+let loggedIn = false;   // 見本用: ログインした想定かどうか(ページを開いている間だけ)
+function giveCoupon(isNew){
   const win = Math.random() < 0.2;   // 見本用: 5人に1人が無料(本番の当選率は未定)
-  $('couponBtn').hidden = true;
-  $('couponOut').innerHTML = '<div class="ticket' + (win ? ' win' : '') + '">' + (win ? '当たり!<b>無料引換クーポン</b>' : '<b>50円引き</b>クーポン') +
-    '<span style="display:block;font-size:13px;margin-top:4px">対象: ' + todayName + '(コンビニ)</span><small>プロトタイプの見本です。実際には使えません。全員50円引き+抽選で無料、という案のイメージです。</small></div>';
+  $('couponOut').innerHTML = '<p class="loggedin">' + (isNew ? '会員登録してログインしました(見本)' : '大正製薬IDでログイン中(見本)') + '</p>' +
+    '<div class="ticket' + (win ? ' win' : '') + '">' + (win ? '当たり!<b>無料引換クーポン</b>' : '<b>50円引き</b>クーポン') +
+    '<span style="display:block;font-size:13px;margin-top:4px">対象: ' + todayName + '(コンビニ)</span>' +
+    '<span style="display:block;font-size:12px;margin-top:4px">クーポンはリポビタン公式アプリのマイページに保存される想定です</span>' +
+    '<small>プロトタイプの見本です。実際には使えません。大正製薬IDでログインした人に、全員50円引き+抽選で無料、という案のイメージです。</small></div>';
+}
+$('couponBtn').addEventListener('click', () => {
+  $('couponBtn').hidden = true; $('couponNote').hidden = true;
+  if (loggedIn){ giveCoupon(false); return; }
+  $('couponOut').innerHTML = '<div class="login" role="group" aria-label="ログインの見本">' +
+    '<p class="lh">大正製薬IDでログイン</p>' +
+    '<ul class="lperk"><li>今日のクーポンを受け取れる</li><li>リポビタンポイントが貯まる</li><li>次に診断したとき、タイプの記録が残る</li></ul>' +
+    '<button class="lgo" type="button" id="lgoBtn">ログインした想定で進む</button>' +
+    '<button class="lnew" type="button" id="lnewBtn">はじめての人は無料で会員登録</button>' +
+    '<p class="lp">見本のため、IDやパスワードの入力はありません。本番では、ここで大正製薬IDのログイン画面に移ります。</p></div>';
+  $('lgoBtn').addEventListener('click', () => { loggedIn = true; giveCoupon(false); });
+  $('lnewBtn').addEventListener('click', () => { loggedIn = true; giveCoupon(true); });
 });
 $('retry').addEventListener('click', () => { show('intro'); });
 $('toAll').addEventListener('click', () => show('all'));
