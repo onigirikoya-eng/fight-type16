@@ -16,7 +16,7 @@
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 .today{border:2px solid var(--gold);border-radius:14px;padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
 .today .lab{font-size:12px;font-weight:700;color:#9A6B00;letter-spacing:.08em}
-.today .tn{font-family:var(--body);font-weight:900;letter-spacing:.01em;font-size:clamp(22px,6vw,28px);line-height:1.3;margin:0}
+.today .tn{font-family:var(--body);font-weight:800;letter-spacing:.01em;font-size:clamp(22px,6vw,28px);line-height:1.3;margin:0}
 .today .why{margin:0;font-size:14px}
 .today .where{font-size:12px;color:var(--muted)}
 .coupon{display:block;width:100%;text-align:center;background:var(--gold);color:#2A1A00;border:0;font:inherit;font-weight:700;padding:13px 14px;border-radius:10px;cursor:pointer}
@@ -28,8 +28,8 @@
 .login{border:1px solid var(--line,#D8DFE8);border-radius:12px;padding:16px;background:#F7F9FC;text-align:center;display:flex;flex-direction:column;gap:10px}
 .login .lh{font-weight:700;font-size:16px;margin:0}
 .login .lp{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
-.login .lgo{display:block;width:100%;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:700;background:#1B3F8F;color:#fff;cursor:pointer}
-.login .lnew{display:block;width:100%;border:1px solid #1B3F8F;border-radius:10px;padding:11px;font:inherit;font-weight:700;background:#fff;color:#1B3F8F;cursor:pointer}
+.login .lgo{display:block;text-decoration:none;box-sizing:border-box;width:100%;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:700;background:#1B3F8F;color:#fff;cursor:pointer}
+.login .lnew{display:block;text-decoration:none;box-sizing:border-box;width:100%;border:1px solid #1B3F8F;border-radius:10px;padding:11px;font:inherit;font-weight:700;background:#fff;color:#1B3F8F;cursor:pointer}
 .login .lperk{font-size:12.5px;margin:0;text-align:left;padding-left:1.2em}
 .login .lperk li{margin:2px 0}
 .loggedin{font-size:12px;color:#1B3F8F;font-weight:700;text-align:center;margin:0 0 6px}
@@ -65,14 +65,14 @@ details.more .ana{margin:12px 0 0}
 <title>FIGHT TYPE 16 | 頑張り方タイプ診断</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Murecho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=LINE+Seed+JP:wght@400;700;800&family=Murecho:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* Layout: 1カラムのカード式診断。質問は1問ずつ、結果は「タイプ名 → 提案カード」の順。 */
 :root{
   --bg:#F1F4F8; --surface:#FFFFFF; --ink:#14202E; --muted:#5B6877; --line:#D8DFE8;
   --accent:#D93A26; --accent-ink:#FFFFFF; --gold:#E8A300; --soft:#FBE9E5;
-  --display:'Dela Gothic One','Zen Kaku Gothic New',sans-serif;
-  --body:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif;
+  --display:'Dela Gothic One','LINE Seed JP',sans-serif;
+  --body:'LINE Seed JP','Hiragino Sans','Yu Gothic',sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0E1622; --surface:#17222F; --ink:#EDF1F6; --muted:#9AA8B8; --line:#2A3a4B;
@@ -112,7 +112,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 @keyframes tapbob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(5px)}}
 .capbtn{width:160px;height:160px;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;filter:drop-shadow(0 8px 14px rgba(20,32,46,.22));transition:transform .15s ease;font-family:'Murecho',var(--body)}
 .capbtn svg{width:100%;height:100%;display:block;overflow:visible}
-.capbtn text{font-family:'Murecho','Zen Kaku Gothic New',sans-serif}
+.capbtn text{font-family:'Murecho','LINE Seed JP',sans-serif}
 .capbtn:hover{transform:translateY(-2px)}
 .capbtn:active{transform:scale(.97)}
 .capbtn .capspin{transform-origin:100px 100px;transition:transform .45s cubic-bezier(.5,0,.3,1)}
@@ -157,7 +157,7 @@ textarea.cp{width:100%;min-height:150px;font:inherit;font-size:13px;background:v
 /* product */
 .prod{border:2px solid var(--accent);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;background:var(--soft)}
 .prod .lab{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em}
-.prod .pn{font-family:var(--body);font-weight:900;letter-spacing:.01em;font-size:clamp(22px,6vw,28px);line-height:1.3;margin:0}
+.prod .pn{font-family:var(--body);font-weight:800;letter-spacing:.01em;font-size:clamp(22px,6vw,28px);line-height:1.3;margin:0}
 .prod .kind{font-size:13px;color:var(--muted)}
 .prod p{margin:4px 0 0}
 .prodrow{display:flex;gap:16px;align-items:center}
@@ -199,7 +199,7 @@ textarea.cp{width:100%;min-height:150px;font:inherit;font-size:13px;background:v
 .pdtop{background:#fff;border-radius:12px;height:220px;display:flex;align-items:center;justify-content:center;padding:12px}
 .pdtop img{max-height:100%;max-width:100%;object-fit:contain}
 .pdcatch{margin:6px 0 0;font-size:13px;font-weight:700;color:#1B3F8F}
-.pdname{margin:2px 0 4px;font-family:var(--body);font-weight:900;font-size:22px;line-height:1.35}
+.pdname{margin:2px 0 4px;font-family:var(--body);font-weight:800;font-size:22px;line-height:1.35}
 .pdsum{margin:6px 0 0;font-size:15px;line-height:1.7}
 .pdtype{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 10px;margin-top:6px}
 .pdtype .ch{width:34px;height:52px;flex:0 0 auto}.pdtype .ch svg{width:100%;height:100%;display:block}
@@ -854,8 +854,8 @@ function shareTexts(code){
 async function makeShareImage(code){
   const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'), t = T[code], x = X[code];
-  const DISP = '"Dela Gothic One","Zen Kaku Gothic New",sans-serif', BODY = '"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
-  try { await Promise.all([document.fonts.load('80px "Dela Gothic One"'), document.fonts.load('700 40px "Zen Kaku Gothic New"')]); } catch(e){}
+  const DISP = '"Dela Gothic One","LINE Seed JP",sans-serif', BODY = '"LINE Seed JP","Hiragino Sans",sans-serif';
+  try { await Promise.all([document.fonts.load('80px "Dela Gothic One"'), document.fonts.load('700 40px "LINE Seed JP"')]); } catch(e){}
   g.fillStyle = '#F1F4F8'; g.fillRect(0,0,W,H);
   g.fillStyle = '#D93A26'; g.fillRect(0,0,W,18); g.fillRect(0,H-18,W,18);
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
@@ -1243,7 +1243,7 @@ $('modeGo').addEventListener('click', () => { showResult(pendingCode, true); });
 let loggedIn = false;   // 見本用: ログインした想定かどうか(ページを開いている間だけ)
 function giveCoupon(isNew){
   const win = Math.random() < 0.2;   // 見本用: 5人に1人が無料(本番の当選率は未定)
-  $('couponOut').innerHTML = '<p class="loggedin">' + (isNew ? '会員登録してログインしました(見本)' : '大正製薬IDでログイン中(見本)') + '</p>' +
+  $('couponOut').innerHTML = '<p class="loggedin">' + (isNew ? '会員登録のページを開きました。登録後はこのクーポンが受け取れる想定です(見本)' : '大正製薬IDでログインした想定です(見本)') + '</p>' +
     '<div class="ticket' + (win ? ' win' : '') + '">' + (win ? '当たり!<b>無料引換クーポン</b>' : '<b>50円引き</b>クーポン') +
     '<span style="display:block;font-size:13px;margin-top:4px">対象: ' + todayName + '(コンビニ)</span>' +
     '<span style="display:block;font-size:12px;margin-top:4px">クーポンはリポビタン公式アプリのマイページに保存される想定です</span>' +
@@ -1255,9 +1255,9 @@ $('couponBtn').addEventListener('click', () => {
   $('couponOut').innerHTML = '<div class="login" role="group" aria-label="ログインの見本">' +
     '<p class="lh">大正製薬IDでログイン</p>' +
     '<ul class="lperk"><li>今日のクーポンを受け取れる</li><li>リポビタンポイントが貯まる</li><li>次に診断したとき、タイプの記録が残る</li></ul>' +
-    '<button class="lgo" type="button" id="lgoBtn">ログインした想定で進む</button>' +
-    '<button class="lnew" type="button" id="lnewBtn">はじめての人は無料で会員登録</button>' +
-    '<p class="lp">見本のため、IDやパスワードの入力はありません。本番では、ここで大正製薬IDのログイン画面に移ります。</p></div>';
+    '<a class="lgo" id="lgoBtn" href="https://lipovitan-point.com/top.php" target="_blank" rel="noopener">大正製薬IDでログイン</a>' +
+    '<a class="lnew" id="lnewBtn" href="https://lipovitan-point.com/cdc_central_registration.php" target="_blank" rel="noopener">はじめての人は無料で会員登録</a>' +
+    '<p class="lp">大正製薬の「リポビタンポイントチャージステーション」のページが新しいタブで開きます。プロトタイプのため、ログインしてもこの画面には連動しません。本番では、ログイン後にここへ戻るとクーポンが表示される想定です。</p></div>';
   $('lgoBtn').addEventListener('click', () => { loggedIn = true; giveCoupon(false); });
   $('lnewBtn').addEventListener('click', () => { loggedIn = true; giveCoupon(true); });
 });
