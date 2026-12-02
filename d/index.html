@@ -62,6 +62,11 @@
 .ticket b{font-family:var(--display);font-weight:400;font-size:30px;display:block;line-height:1.2}
 .ticket.win{background:#FFE9A8;border-style:solid}
 .ticket small{display:block;font-size:11px;color:#6b5a2a;margin-top:6px}
+.ticket .tk-hit{display:inline-block;background:#D93A26;color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:2px 12px;margin-bottom:4px}
+.ticket .tk-t{display:block;font-size:13px;margin-top:4px}
+.ticket .bc{background:#fff;border-radius:8px;padding:10px 10px 6px;margin:10px auto 0;max-width:280px}
+.ticket .bc svg{display:block;width:100%;height:auto}
+.ticket .tk-l{display:block;font-size:12px;margin-top:6px}
 /* 結果のカットイン(虹色の演出) */
 #opener{position:fixed;inset:0;z-index:210;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 55%,#2A1A10,#07040A 70%);cursor:pointer;animation:opIn .3s ease-out both}
 #opener[hidden]{display:none}
@@ -213,12 +218,14 @@ details.more .ana{margin:12px 0 0}
 :root:not([data-theme="light"]) .login{background:#1D2A39}
 :root:not([data-theme="light"]) .login .lnew{background:transparent;color:#9DB8F2;border-color:#9DB8F2}
 :root:not([data-theme="light"]) .pdcatch{color:#9DB8F2}
+:root:not([data-theme="light"]) .loggedin{color:#9DB8F2}
 :root:not([data-theme="light"]) .zk.q{color:#9DB8F2;border-color:#5F7FC4}:root:not([data-theme="light"]) .zk.f{color:#A9B5C3;border-color:#4A5A6B}:root:not([data-theme="light"]) .zk.r{color:#FF8A78;border-color:#E0604E}:root:not([data-theme="light"]) .zk.o{color:#F5BA2E;border-color:#B88A20}
 }
 :root[data-theme="dark"] .mcard2.on{background:#3A2614}
 :root[data-theme="dark"] .login{background:#1D2A39}
 :root[data-theme="dark"] .login .lnew{background:transparent;color:#9DB8F2;border-color:#9DB8F2}
 :root[data-theme="dark"] .pdcatch{color:#9DB8F2}
+:root[data-theme="dark"] .loggedin{color:#9DB8F2}
 :root[data-theme="dark"] .zk.q{color:#9DB8F2;border-color:#5F7FC4}:root[data-theme="dark"] .zk.f{color:#A9B5C3;border-color:#4A5A6B}:root[data-theme="dark"] .zk.r{color:#FF8A78;border-color:#E0604E}:root[data-theme="dark"] .zk.o{color:#F5BA2E;border-color:#B88A20}
 </style></head><body>
 <title>FIGHT TYPE 16 | 頑張り方タイプ診断</title>
@@ -1306,7 +1313,7 @@ function finish(){
   pendingCode = code; openMode();
 }
 
-let pendingCode = null, mode = {}, todayName = null;
+let pendingCode = null, mode = {}, todayName = null, resMode = null, resModeCode = null, couponGot = null;
 // 選択肢のアイコン
 const MI = {
  study:'<path d="M6 9h11a3 3 0 0 1 3 3v19a2 2 0 0 0-2-2H6z M34 9H23a3 3 0 0 0-3 3v19a2 2 0 0 1 2-2h12z"/>',
@@ -1466,16 +1473,23 @@ function showResult(code, withMeters){
     const a = document.createElement('a'); a.className = cl; a.href = PR[nm][3]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = tx; bx.appendChild(a);
   });
   if (!PR[pm[0]][3]){ const n = document.createElement('p'); n.className = 'note'; n.style.margin = '0'; n.textContent = pm[0] === 'リポビタンクール' ? 'セブン‐イレブン・ファミリーマート・ローソンで取り扱い(夏向けの商品のため、時期によって店頭にない場合あり)' : 'ドラッグストア・公式通販で取り扱い'; bx.prepend(n); }
-  const tb = $('todayBox'), hasMode = withMeters && Object.keys(mode).length === MODE_QS.length;
+  // 今日のモードの答えは結果ごとに控えておく(「戻る」で結果に戻ったとき、答えが消えていても今日の1本とクーポンを出すため)
+  let md = null;
+  if (withMeters){
+    if (Object.keys(mode).length === MODE_QS.length){ md = Object.assign({}, mode); resMode = md; resModeCode = code; }
+    else if (resMode && resModeCode === code) md = resMode;
+  }
+  const tb = $('todayBox'), hasMode = !!md;
   tb.hidden = !hasMode; $('couponOut').innerHTML = ''; $('couponBtn').hidden = false; $('couponNote').hidden = false;
   if (hasMode){
-    const [tn, tw, sleepy] = todayPick(mode); todayName = tn;
+    const [tn, tw, sleepy] = todayPick(md); todayName = tn;
     $('tname').textContent = tn; $('twhy').textContent = '今日のモードから選んだ、' + tw;
-    $('tlab').textContent = mode.doing === 'sleep' ? '寝る前ならこれ' : sleepy ? 'カフェインゼロならこれ' : mode.doing === 'morning' ? '朝ならこれ' : '今夜はこれ';
-    $('couponBtn').hidden = !!sleepy; $('couponNote').hidden = !!sleepy;
+    $('tlab').textContent = md.doing === 'sleep' ? '寝る前ならこれ' : sleepy ? 'カフェインゼロならこれ' : md.doing === 'morning' ? '朝ならこれ' : '今夜はこれ';
     $('couponBtn').textContent = loggedIn ? 'クーポンを受け取る(ログイン中・見本)' : '大正製薬IDでログインしてクーポンを受け取る';
     $('twhere').textContent = PR[tn][0] + ' / ' + PR[tn][4];
     prodPic($('timgw'), tn);
+    // 同じ結果ですでに受け取ったクーポンは、そのまま出す(戻って引き直せないように)
+    if (couponGot && couponGot.key === code + '|' + tn){ $('couponBtn').hidden = true; $('couponNote').hidden = true; $('couponOut').innerHTML = couponGot.html; }
   }
   const m = $('meters'); m.innerHTML = '';
   m.hidden = !withMeters;
@@ -1533,6 +1547,22 @@ function woodTick(f, g0, d){
   burst(c, t, .012, 'bandpass', f * 2.5, 3, g0 * .6);
 }
 function playTap(v){ if (!soundOn) return; try { woodTick(760 + (v == null ? 0 : v) * 30, .38, .07); } catch(e){} }
+// ボタンを押したときの「ポッ」(やわらかい泡がはじけるような、控えめな音)
+function playClick(){
+  if (!soundOn) return;
+  try {
+    const c = tapCtx(), t = c.currentTime + .004, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(1100, t); o.frequency.exponentialRampToValueAtTime(480, t + .07);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.26, t + .004); g.gain.exponentialRampToValueAtTime(.001, t + .1);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .12);
+  } catch(e){}
+}
+// 回答(5段階・今日のモード)は「コッ」が鳴るので除き、それ以外のボタン・リンクを押したら「ポッ」
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button, a, summary, [role="button"]');
+  if (!b || b.disabled || b.matches('.dot5, .mcard2, #sndToggle')) return;
+  playClick();
+}, true);
 let hoverAt = 0;
 function playHover(e){
   if (!soundOn || (e && e.pointerType && e.pointerType !== 'mouse')) return;
@@ -2879,13 +2909,39 @@ function openBottle(code){
 }
 $('modeGo').addEventListener('click', () => openBottle(pendingCode));
 let loggedIn = false;   // 見本用: ログインした想定かどうか(ページを開いている間だけ)
+// バーコード(JAN/EAN-13の形)。先頭2は店内用の番号なので、実在する商品のコードとは重ならない
+const EAN_L = ['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+const EAN_P = ['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+function eanSVG(d12){
+  const d = d12.split('').map(Number);
+  const ck = (10 - d.reduce((a, v, i) => a + v * (i % 2 ? 3 : 1), 0) % 10) % 10; d.push(ck);
+  const R = n => EAN_L[n].replace(/./g, b => b === '1' ? '0' : '1');
+  let bits = '101';
+  for (let i = 1; i <= 6; i++) bits += EAN_P[d[0]][i - 1] === 'L' ? EAN_L[d[i]] : R(d[i]).split('').reverse().join('');
+  bits += '01010';
+  for (let i = 7; i <= 12; i++) bits += R(d[i]);
+  bits += '101';
+  const q = 9, W = bits.length + q * 2, guard = i => i < 3 || (i >= 45 && i < 50) || i >= 92;
+  let r = '';
+  for (let i = 0; i < bits.length; i++) if (bits[i] === '1') r += '<rect x="' + (q + i) + '" y="0" width="1" height="' + (guard(i) ? 56 : 50) + '"/>';
+  const txt = (x, t) => '<text x="' + x + '" y="62" font-size="8.5" text-anchor="middle" font-family="monospace">' + t + '</text>';
+  const all = d.join('');
+  return '<svg viewBox="0 0 ' + W + ' 64" role="img" aria-label="クーポンのバーコード(見本) ' + all + '" fill="#111">' + r +
+    txt(q - 4, all[0]) + txt(q + 3 + 21, all.slice(1, 7)) + txt(q + 50 + 21, all.slice(7)) + '</svg>';
+}
 function giveCoupon(isNew){
-  const win = Math.random() < 0.2;   // 見本用: 5人に1人が無料(本番の当選率は未定)
-  $('couponOut').innerHTML = '<p class="loggedin">' + (isNew ? '会員登録のページを開きました。登録後はこのクーポンが受け取れる想定です(見本)' : '大正製薬IDでログインした想定です(見本)') + '</p>' +
-    '<div class="ticket' + (win ? ' win' : '') + '">' + (win ? '当たり!<b>無料引換クーポン</b>' : '<b>50円引き</b>クーポン') +
-    '<span style="display:block;font-size:13px;margin-top:4px">対象: ' + todayName + '(コンビニ)</span>' +
-    '<span style="display:block;font-size:12px;margin-top:4px">クーポンはリポビタン公式アプリのマイページに保存される想定です</span>' +
-    '<small>プロトタイプの見本です。実際には使えません。大正製薬IDでログインした人に、全員50円引き+抽選で無料、という案のイメージです。</small></div>';
+  const win = Math.random() < 0.2;   // 見本用: 基本は50円引き、5人に1人が無料(本番の当選率は未定)
+  let num = '2' + (win ? '9' : '8');
+  for (let i = 0; i < 10; i++) num += Math.floor(Math.random() * 10);
+  const where = STORE[todayName] ? 'コンビニ' : 'ドラッグストア';
+  const html = '<div class="ticket' + (win ? ' win' : '') + '">' +
+    (win ? '<span class="tk-hit">当たり!</span><b>無料引換</b>クーポン' : '<b>50円引き</b>クーポン') +
+    '<span class="tk-t">対象: ' + todayName + '(' + where + ')</span>' +
+    '<div class="bc">' + eanSVG(num) + '</div>' +
+    '<span class="tk-l">レジでこの画面を見せてください<br>有効期限: 受け取りから7日間</span>' +
+    '<small>プロトタイプの見本です。実際には使えません。大正製薬IDでログインした人に、基本は50円引き、運が良ければ無料、という案のイメージです。クーポンはリポビタン公式アプリのマイページに保存される想定です。</small></div>';
+  couponGot = {key: lastCode + '|' + todayName, html};
+  $('couponOut').innerHTML = '<p class="loggedin">' + (isNew ? '会員登録のページを開きました。登録後はこのクーポンが受け取れる想定です(見本)' : '大正製薬IDでログインした想定です(見本)') + '</p>' + html;
 }
 $('couponBtn').addEventListener('click', () => {
   $('couponBtn').hidden = true; $('couponNote').hidden = true;
