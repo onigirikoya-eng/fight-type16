@@ -95,7 +95,8 @@
 #anim svg.sc{position:absolute;inset:0;width:100%;height:100%}
 #anim .skip{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,.6)}
 #anim *{transform-box:fill-box}
-#anim .aL,#anim .aR,#anim .hL,#anim .hR,#anim .eyes,#anim .mouth{transform-origin:50% 50%}
+#anim .aL,#anim .aR,#anim .hL,#anim .hR{transform-box:view-box}
+#anim .eyes,#anim .mouth{transform-origin:50% 50%}
 #anim .aL>path,#anim .aR>path{vector-effect:non-scaling-stroke;stroke-width:6.5px}
 #anim .who .eyes{animation:gblink 2.6s .9s infinite}
 @keyframes gblink{0%,93%,100%{transform:none}96.5%{transform:scaleY(.12)}}
@@ -801,10 +802,12 @@ function charaSVG(code, hide, opts){
   // 腕
   const arms = ARMS[k.arm];
   // 腕は肩を中心に回せるよう、左右それぞれ別のパーツ(.aL/.aR)にする。透明の四角で回転の中心=肩にそろえる
-  const piv = a => '<rect x="'+(a[0]-1000)+'" y="'+(a[1]-1000)+'" width="2000" height="2000" fill="none"/>';
-  let armSVG = arms.map((a, i) => '<g class="'+(i ? 'aR' : 'aL')+'">' + piv(a) + '<path d="M'+a[0]+' '+a[1]+' Q'+((a[0]+a[2])/2)+' '+(a[1]+(a[3]>a[1]?-2:6))+' '+a[2]+' '+a[3]+'" fill="none" stroke="'+O+'" stroke-width="5" stroke-linecap="round"/></g>').join('');
+  // 回転の中心=肩(transform-origin を座標で指定。#anim では transform-box:view-box)
+  const piv = a => '';
+  const org = (x, y) => ' style="transform-origin:'+x+'px '+y+'px"';
+  let armSVG = arms.map((a, i) => '<g class="'+(i ? 'aR' : 'aL')+'"'+org(a[0],a[1])+'><path d="M'+a[0]+' '+a[1]+' Q'+((a[0]+a[2])/2)+' '+(a[1]+(a[3]>a[1]?-2:6))+' '+a[2]+' '+a[3]+'" fill="none" stroke="'+O+'" stroke-width="5" stroke-linecap="round"/></g>').join('');
   // 手に持たせる物(アニメ用)。腕と一緒に回り、さらに持ち物だけ向きを保てるよう .hL/.hR で包む
-  const hold = (opts && opts.hold) ? arms.map((a, i) => { const h = opts.hold[i ? 'R' : 'L']; return h ? '<g class="'+(i ? 'aR' : 'aL')+'">' + piv(a) + '<g class="'+(i ? 'hR' : 'hL')+'"><rect x="'+(a[2]-400)+'" y="'+(a[3]-400)+'" width="800" height="800" fill="none"/><g transform="translate('+a[2]+' '+a[3]+')">' + h + '</g></g></g>' : ''; }).join('') : '';
+  const hold = (opts && opts.hold) ? arms.map((a, i) => { const h = opts.hold[i ? 'R' : 'L']; return h ? '<g class="'+(i ? 'aR' : 'aL')+'"'+org(a[0],a[1])+'><g class="'+(i ? 'hR' : 'hL')+'"'+org(a[2],a[3])+'><g transform="translate('+a[2]+' '+a[3]+')">' + h + '</g></g></g>' : ''; }).join('') : '';
   const L = arms[0], R = arms[1];
   // 目
   const eyes = {
@@ -868,7 +871,7 @@ function charaSVG(code, hide, opts){
     '<rect x="44" y="6" width="32" height="20" rx="4" fill="#E8B33A" '+s+'/>' +
     '<path d="M50 10 v12 M56 10 v12 M62 10 v12 M68 10 v12" stroke="#B8861E" stroke-width="2"/>' +
     (opts && opts.armsFront ? armSVG : '') +
-    '<g class="eyes">' + eyes + '</g>' + cheek + '<g class="mouth">' + mouth + '</g>' + front + hand + (hL ? '<g class="aL">' + piv(L) + hL + '</g>' : '') + (hR ? '<g class="aR">' + piv(R) + hR + '</g>' : '') + hold +
+    '<g class="eyes">' + eyes + '</g>' + cheek + '<g class="mouth">' + mouth + '</g>' + front + hand + (hL ? '<g class="aL"'+org(L[0],L[1])+'>' + hL + '</g>' : '') + (hR ? '<g class="aR"'+org(R[0],R[1])+'>' + hR + '</g>' : '') + hold +
     '</svg>';
 }
 
@@ -1836,7 +1839,7 @@ ANIM.BSPR = sceneMk({
     '#anim .k-BSPR .pg{opacity:0;transform-box:fill-box;transform-origin:50% 0;animation:spage .32s var(--a) ease-in forwards}' +
     '#anim .k-BSPR .stp{opacity:0;transform-origin:center;animation:sstamp .3s 1.85s cubic-bezier(.2,1.6,.4,1) both}' +
     // 腕: 肩を軸にカール(8回)→そのままバンザイで頭上へ。ダンベルは逆に回して水平を保つ
-    '#anim .k-BSPR .aL,#anim .k-BSPR .aR,#anim .k-BSPR .hL,#anim .k-BSPR .hR{transform-box:fill-box;transform-origin:50% 50%;animation:acurl .2s .35s ease-in-out 8 alternate,araise .45s 2.15s cubic-bezier(.3,0,.2,1.3) forwards}' +
+    '#anim .k-BSPR .aL,#anim .k-BSPR .aR,#anim .k-BSPR .hL,#anim .k-BSPR .hR{animation:acurl .2s .35s ease-in-out 8 alternate,araise .45s 2.15s cubic-bezier(.3,0,.2,1.3) forwards}' +
     // 頭上へ上げるときは、ゴムのように腕がのびる(太さはそのまま、ダンベルの大きさもそのまま)
     '#anim .k-BSPR .aL{--c:72deg;--u:132deg;--s:2.4}#anim .k-BSPR .aR{--c:-72deg;--u:-132deg;--s:2.4}' +
     '#anim .k-BSPR .hL{--c:-72deg;--u:-132deg;--s:.4167}#anim .k-BSPR .hR{--c:72deg;--u:132deg;--s:.4167}' +
