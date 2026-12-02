@@ -832,7 +832,7 @@ function charaSVG(code, hide, opts){
   if (has('rays')) back += '<g stroke="'+c+'" stroke-width="3.5" stroke-linecap="round"><path d="M60 -6 V-14"/><path d="M40 0 L33 -6"/><path d="M80 0 L87 -6"/><path d="M30 14 L21 12"/><path d="M90 14 L99 12"/></g>';
   if (has('fire')) back += '<g stroke="'+c+'" stroke-width="2.6" stroke-linecap="round"><path d="M22 6 v-8 M22 6 l6 -5 M22 6 l-6 -5 M22 6 l7 3 M22 6 l-7 3"/><path d="M100 18 v-7 M100 18 l5 -4 M100 18 l-5 -4 M100 18 l6 3 M100 18 l-6 3"/></g><circle cx="22" cy="6" r="2" fill="'+c+'"/><circle cx="100" cy="18" r="2" fill="'+c+'"/>';
   if (has('stars')) back += '<g fill="'+c+'"><path d="M18 40 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5Z"/><path d="M102 30 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2Z"/><path d="M98 62 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5Z"/></g>';
-  if (has('flame')) back += '<path d="M60 -12 C70 -2 76 2 72 10 L48 10 C44 2 52 -2 54 -8 C56 -3 58 -2 60 -12Z" fill="#FF8A1F" '+s+'/><path d="M60 -2 C64 2 66 5 64 9 H56 C54 5 58 3 60 -2Z" fill="#FFD23F"/>';
+  if (has('flame')) back += '<g class="fire"><path d="M60 -12 C70 -2 76 2 72 10 L48 10 C44 2 52 -2 54 -8 C56 -3 58 -2 60 -12Z" fill="#FF8A1F" '+s+'/><path d="M60 -2 C64 2 66 5 64 9 H56 C54 5 58 3 60 -2Z" fill="#FFD23F"/></g>';
 
   if (has('scope')) front += '<circle cx="'+RX+'" cy="'+EY+'" r="10" fill="none" stroke="'+c+'" stroke-width="3.5"/><path d="M'+(RX+10)+' '+EY+' H93" stroke="'+c+'" stroke-width="3.5" stroke-linecap="round"/><path d="M'+RX+' '+(EY-6)+' v-2 M'+RX+' '+(EY+6)+' v2" stroke="'+c+'" stroke-width="1.6"/>';
   if (has('glasses')) front += '<g fill="none" stroke="'+O+'" stroke-width="2.4"><circle cx="'+LX+'" cy="'+EY+'" r="8.5"/><circle cx="'+RX+'" cy="'+EY+'" r="8.5"/><path d="M'+(LX+8.5)+' '+EY+' H'+(RX-8.5)+'"/></g>';
@@ -1640,7 +1640,11 @@ ANIM.ASFR = sceneMk({
     // 3) 覚醒
     '#anim .k-ASFR .aura{opacity:0;transform-origin:center;animation:saura .5s 1.35s cubic-bezier(.2,1.4,.4,1) forwards,spulse .35s 1.85s ease-in-out infinite alternate}' +
     '#anim .k-ASFR .rays{opacity:0;transform-origin:center;animation:ain .15s 1.35s forwards,srot 3s 1.35s linear infinite}' +
-    '#anim .k-ASFR .bigf{opacity:0;transform-origin:50% 100%;animation:sflame .45s 1.35s cubic-bezier(.2,1.6,.4,1) forwards,fflick .12s 1.8s infinite alternate}' +
+    // 頭の炎そのものがボーンと大きくなる(重ねた別の炎は使わない)
+    '#anim .k-ASFR .fire{transform-box:view-box;transform-origin:60px 10px;animation:fboom .5s 1.35s cubic-bezier(.2,1.7,.4,1) forwards,fflk .11s 1.85s ease-in-out infinite alternate}' +
+    '#anim .k-ASFR .fire path{vector-effect:non-scaling-stroke}' +
+    '@keyframes fboom{0%{transform:none}100%{transform:scale(3.6,5)}}' +
+    '@keyframes fflk{from{transform:scale(3.6,5)}to{transform:scale(3.9,4.6) skewX(4deg)}}' +
     '#anim .k-ASFR .glint{opacity:0;transform-origin:center;animation:sglint .45s 1.38s both}' +
     '#anim .k-ASFR .kak{opacity:0;transform-origin:center;animation:sslam2 .3s 1.42s cubic-bezier(.2,1.6,.4,1) both,aout .2s 1.85s forwards}' +
     '#anim .k-ASFR .red{opacity:0;animation:sred .5s 1.35s ease-out forwards}' +
@@ -1701,10 +1705,7 @@ ANIM.ASFR = sceneMk({
     '<path d="M-600 530 H1000" stroke="#4A2A24" stroke-width="3"/><path d="M-600 544 H1000" stroke="#3A2024" stroke-width="1.5" stroke-dasharray="16 12"/>' +
     '<g class="net"><path d="M300 404 H394 V528 H300 Z" fill="rgba(255,255,255,.05)"/>' +
     '<path d="M316 404 V528 M332 404 V528 M348 404 V528 M364 404 V528 M380 404 V528 M300 424 H394 M300 444 H394 M300 464 H394 M300 484 H394 M300 504 H394" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/></g>' +
-    '<path d="M300 528 V404 H394" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>' +
-    // 大きい炎(キャラの後ろ)
-    '<g class="fol"><g class="bigf"><path d="M115 360 C70 330 80 270 96 240 C100 270 108 276 112 262 C108 228 122 196 140 180 C136 214 150 232 160 222 C166 254 164 300 135 360 Z" fill="#FF6A1F" stroke="#7A2A0E" stroke-width="2.5"/>' +
-    '<path d="M117 356 C96 334 100 300 108 284 C112 300 118 302 120 292 C120 270 128 254 138 244 C138 268 146 282 150 276 C154 304 148 332 133 356 Z" fill="#FFD23F"/></g></g>',
+    '<path d="M300 528 V404 H394" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>',
   // ズーム中も残り時間が見えるように、画面上部に大きく(ズームの外側)
   top: () => '<rect class="zbar" x="-600" y="-400" width="1600" height="556" fill="rgba(5,4,10,.55)"/>' +
     '<g class="ztm"><text x="200" y="88" text-anchor="middle" font-size="15" fill="#FFB3AE" style="font-family:var(--body);font-weight:700" letter-spacing="3">提出まで</text>' +
