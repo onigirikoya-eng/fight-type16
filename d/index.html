@@ -1488,8 +1488,8 @@ function showResult(code, withMeters){
     $('couponBtn').textContent = loggedIn ? 'クーポンを受け取る(ログイン中・見本)' : '大正製薬IDでログインしてクーポンを受け取る';
     $('twhere').textContent = PR[tn][0] + ' / ' + PR[tn][4];
     prodPic($('timgw'), tn);
-    // 同じ結果ですでに受け取ったクーポンは、そのまま出す(戻って引き直せないように)
-    if (couponGot && couponGot.key === code + '|' + tn){ $('couponBtn').hidden = true; $('couponNote').hidden = true; $('couponOut').innerHTML = couponGot.html; }
+    // 同じタイプの結果ですでに受け取ったクーポンは、そのまま出す(戻って引き直せないように)
+    if (couponGot && couponGot.key === code){ $('couponBtn').hidden = true; $('couponNote').hidden = true; $('couponOut').innerHTML = couponGot.html; }
   }
   const m = $('meters'); m.innerHTML = '';
   m.hidden = !withMeters;
@@ -2933,14 +2933,13 @@ function giveCoupon(isNew){
   const win = Math.random() < 0.2;   // 見本用: 基本は50円引き、5人に1人が無料(本番の当選率は未定)
   let num = '2' + (win ? '9' : '8');
   for (let i = 0; i < 10; i++) num += Math.floor(Math.random() * 10);
-  const where = STORE[todayName] ? 'コンビニ' : 'ドラッグストア';
   const html = '<div class="ticket' + (win ? ' win' : '') + '">' +
     (win ? '<span class="tk-hit">当たり!</span><b>無料引換</b>クーポン' : '<b>50円引き</b>クーポン') +
-    '<span class="tk-t">対象: ' + todayName + '(' + where + ')</span>' +
+    '<span class="tk-t">対象: リポビタンならどれでも1本<br>(種類は問いません)</span>' +
     '<div class="bc">' + eanSVG(num) + '</div>' +
     '<span class="tk-l">レジでこの画面を見せてください<br>有効期限: 受け取りから7日間</span>' +
     '<small>プロトタイプの見本です。実際には使えません。大正製薬IDでログインした人に、基本は50円引き、運が良ければ無料、という案のイメージです。クーポンはリポビタン公式アプリのマイページに保存される想定です。</small></div>';
-  couponGot = {key: lastCode + '|' + todayName, html};
+  couponGot = {key: lastCode, html};
   $('couponOut').innerHTML = '<p class="loggedin">' + (isNew ? '会員登録のページを開きました。登録後はこのクーポンが受け取れる想定です(見本)' : '大正製薬IDでログインした想定です(見本)') + '</p>' + html;
 }
 $('couponBtn').addEventListener('click', () => {
