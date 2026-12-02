@@ -450,9 +450,8 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
   </section>
 
   <section id="mode" class="mode" hidden>
-    <p class="note" style="margin:0 0 4px">あと少し!</p>
     <h2 style="font-family:var(--display);font-weight:400;font-size:24px;margin-bottom:6px">今日のモード</h2>
-    <p class="note" style="margin:0 0 14px">今日のあなたに合う1本を選ぶための質問です(4問)。</p>
+    <p class="note" style="margin:0 0 14px">今日のあなたに合う1本を選ぶための質問です。</p>
     <div id="modeQs"></div>
     <div class="lnav"><button class="ghost" id="modeBack" type="button">最初から</button><button class="primary" id="modeGo" type="button" disabled>結果を見る</button></div>
   </section>
@@ -474,7 +473,7 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
     <div class="pair">
       <p class="pairh">あなたへのリポビタン</p>
       <div class="prod" id="prodBox">
-        <span class="lab">あなたの相棒(このキャラの中身)</span>
+        <span class="lab">あなたの相棒</span>
         <div class="prodrow">
           <div class="ph" id="pimgw"><img id="pimg" src="../img/p-d.png" alt=""></div>
           <div class="tx">
@@ -488,7 +487,7 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
         <button class="linkbtn zbtn" id="toZukan" type="button">ほかのリポビタンも見る(リポビタン図鑑・全50種類)</button>
       </div>
       <div class="today" id="todayBox">
-        <span class="lab" id="tlab">今夜はこれ(近くのコンビニで買える)</span>
+        <span class="lab" id="tlab">今夜はこれ</span>
         <div class="prodrow">
           <div class="ph" id="timgw"></div>
           <div class="tx"><h3 class="tn" id="tname"></h3><p class="why" id="twhy"></p><span class="where" id="twhere"></span></div>
@@ -1065,7 +1064,16 @@ function updateShareLinks(code){
 
 const $ = id => document.getElementById(id);
 const sections = ['intro','quiz','mode','result','all'];
-function show(id){ sections.forEach(s => $(s).hidden = s !== id); window.scrollTo({top:0}); }
+// ブラウザの「戻る」で前の画面に戻れるように、画面が変わるたびに履歴に積む
+let navRestoring = false, curNav = null, lastMeters = false;
+function navState(id){ return {s:id, c: id === 'result' ? lastCode : null, m: id === 'result' ? lastMeters : false, i: id === 'quiz' ? idx : 0}; }
+function navPush(st){
+  if (navRestoring) { curNav = st; return; }
+  if (curNav && JSON.stringify(curNav) === JSON.stringify(st)) return;
+  try { if (curNav) history.pushState(st, ''); else history.replaceState(st, ''); } catch(e){}
+  curNav = st;
+}
+function show(id){ sections.forEach(s => $(s).hidden = s !== id); window.scrollTo({top:0}); navPush(navState(id)); }
 
 let idx = 0, score, lastCode = null;
 function resetScore(){ score = {A:0,B:0,S:0,T:0,P:0,F:0,R:0,J:0}; }
@@ -1133,6 +1141,7 @@ function renderQ(){
       b.setAttribute('aria-checked', ans[i] === v ? 'true' : 'false');
       if (ans[i] === v) b.classList.add('on');
       b.addEventListener('click', () => {
+        playTap(v);
         ans[i] = v;
         row.querySelectorAll('.dot5').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked','false'); });
         b.classList.add('on'); b.setAttribute('aria-checked','true');
@@ -1149,11 +1158,11 @@ function renderQ(){
   const nav = document.createElement('div'); nav.className = 'lnav';
   const back = document.createElement('button'); back.type = 'button'; back.className = 'ghost'; back.textContent = '戻る';
   back.disabled = idx === 0;
-  back.addEventListener('click', () => { idx--; renderQ(); window.scrollTo({top:0}); });
+  back.addEventListener('click', () => { idx--; renderQ(); window.scrollTo({top:0}); navPush(navState('quiz')); });
   const nx = document.createElement('button'); nx.type = 'button'; nx.className = 'primary'; nx.id = 'navNext';
   nx.textContent = end >= QS.length ? '結果を見る' : '次へ';
   nx.addEventListener('click', () => {
-    if (end >= QS.length) finish(); else { idx++; renderQ(); window.scrollTo({top:0}); }
+    if (end >= QS.length) finish(); else { idx++; renderQ(); window.scrollTo({top:0}); navPush(navState('quiz')); }
   });
   nav.append(back, nx); box.appendChild(nav);
   function updateNav(){
@@ -1174,7 +1183,6 @@ function finish(){
     code += sum[ax] >= 0 ? l : r;
     score[l] = max + sum[ax]; score[r] = max - sum[ax];   // メーター表示用
   });
-  ans = [];
   pendingCode = code; openMode();
 }
 
@@ -1188,7 +1196,7 @@ function openMode(){
     const cs = document.createElement('div'); cs.className = 'chips'; cs.setAttribute('role','radiogroup');
     mq.o.forEach(([v,l]) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = l; b.setAttribute('role','radio'); b.setAttribute('aria-checked','false');
-      b.addEventListener('click', () => { mode[mq.k] = v; cs.querySelectorAll('.chip').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked','false'); }); b.classList.add('on'); b.setAttribute('aria-checked','true'); $('modeGo').disabled = MODE_QS.some(q => !mode[q.k]); });
+      b.addEventListener('click', () => { playTap(0); mode[mq.k] = v; cs.querySelectorAll('.chip').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked','false'); }); b.classList.add('on'); b.setAttribute('aria-checked','true'); $('modeGo').disabled = MODE_QS.some(q => !mode[q.k]); });
       cs.appendChild(b);
     });
     w.append(p, cs); box.appendChild(w);
@@ -1204,7 +1212,7 @@ function labelOf(code){
 }
 
 function showResult(code, withMeters){
-  lastCode = code;
+  lastCode = code; lastMeters = !!withMeters;
   const t = T[code], labs = labelOf(code);
   $('rbadge').innerHTML = '';
   labs.forEach(l => { const s = document.createElement('span'); s.textContent = l; $('rbadge').appendChild(s); });
@@ -1234,7 +1242,7 @@ function showResult(code, withMeters){
   if (hasMode){
     const [tn, tw, sleepy] = todayPick(mode); todayName = tn;
     $('tname').textContent = tn; $('twhy').textContent = '今日のモードから選んだ、' + tw;
-    $('tlab').textContent = sleepy ? '寝る前ならこれ(ドラッグストア・公式通販)' : '今夜はこれ(近くのコンビニで買える)';
+    $('tlab').textContent = sleepy ? '寝る前ならこれ' : '今夜はこれ';
     $('couponBtn').hidden = !!sleepy; $('couponNote').hidden = !!sleepy;
     $('couponBtn').textContent = loggedIn ? 'クーポンを受け取る(ログイン中・見本)' : '大正製薬IDでログインしてクーポンを受け取る';
     $('twhere').textContent = PR[tn][0] + ' / ' + PR[tn][4] + '。' + (sleepy ? 'カフェインゼロの種類はコンビニでは見つからなかったため、クーポンの対象外(店頭調査より)' : 'コンビニ4店中' + STORE[tn] + '店で確認(店頭調査・2026年11月)');
@@ -1285,6 +1293,23 @@ function buildGrid(){
 
 // ===== キャップを開ける音(Web Audioで合成。音源ファイルは使っていない) =====
 let actx = null, soundOn = true;
+// 回答をタップしたときの「ポコッ」。そう思う側ほど少し高い音(ドレミソラ)
+function playTap(v){
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const t = actx.currentTime + .005, f = [523.25, 587.33, 659.25, 783.99, 880][(v == null ? 0 : v) + 2];
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f * 1.6, t); o.frequency.exponentialRampToValueAtTime(f, t + .05);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .004); g.gain.exponentialRampToValueAtTime(.001, t + .18);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + .2);
+    const o2 = actx.createOscillator(), g2 = actx.createGain();      // キラッとした倍音
+    o2.type = 'triangle'; o2.frequency.value = f * 2;
+    g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(.06, t + .004); g2.gain.exponentialRampToValueAtTime(.001, t + .12);
+    o2.connect(g2); g2.connect(actx.destination); o2.start(t); o2.stop(t + .14);
+  } catch(e){}
+}
 // 結果のカットイン: 虹色に光って(キュインキュイン)キャラが登場
 function playKyuin(){
   if (!soundOn) return;
@@ -1982,7 +2007,7 @@ $('sndToggle').addEventListener('click', () => { soundOn = !soundOn; try { local
 setSnd();
 
 $('start').addEventListener('click', () => {
-  const btn = $('start'), go = () => { btn.classList.remove('open'); idx = 0; resetScore(); show('quiz'); renderQ(); };
+  const btn = $('start'), go = () => { btn.classList.remove('open'); idx = 0; ans = []; resetScore(); show('quiz'); renderQ(); };
   playOpen();
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return setTimeout(go, 300);
   btn.classList.add('open'); setTimeout(go, 1000);
@@ -2076,7 +2101,7 @@ function openProduct(id){
     const row = add('div', 'pdtype'); const ch = document.createElement('span'); ch.className = 'ch'; ch.innerHTML = charaSVG(code);
     const tx = document.createElement('div'); const b1 = document.createElement('b'); b1.textContent = T[code].n + 'の相棒'; const sm = document.createElement('small'); sm.textContent = labelOf(code).join(' × ');
     tx.append(b1, sm); const go = document.createElement('button'); go.type = 'button'; go.className = 'ghost'; go.textContent = 'このタイプを見る';
-    go.addEventListener('click', () => { closeProduct(); showResult(code, false); }); row.append(ch, tx, go);
+    go.addEventListener('click', () => { closeProduct(true); showResult(code, false); }); row.append(ch, tx, go);
   }
   const dl = add('dl', 'pdrows');
   const row = (k, v) => { if (!v) return; const d = document.createElement('div'); const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; d.append(dt, dd); dl.appendChild(d); };
@@ -2096,10 +2121,31 @@ function openProduct(id){
   row('希望小売価格(税込)', p[7]);
   const a = add('a', 'pdlink', '大正製薬の公式製品ページで見る'); a.href = ZK_URL[p[0]]; a.target = '_blank'; a.rel = 'noopener';
   add('p', 'note', '※商品の情報・画像は、大正製薬の製品カタログ(2026年12月確認)をもとにしています。説明文はチームで要約したものです。');
-  $('pdModal').hidden = false; $('pdModal').scrollTop = 0;
+  $('pdModal').hidden = false;
+  if (!navRestoring && !(history.state && history.state.pd === id)){ try { history.pushState(Object.assign({}, curNav, {pd: id}), ''); } catch(e){} } $('pdModal').scrollTop = 0;
 }
-function closeProduct(){ $('pdModal').hidden = true; }
+function closeProduct(silent){
+  if (!silent && history.state && history.state.pd && !navRestoring){ history.back(); return; }
+  if (silent && history.state && history.state.pd){ try { history.replaceState(curNav, ''); } catch(e){} }
+  $('pdModal').hidden = true;
+}
+window.addEventListener('popstate', e => {
+  const st = e.state; if (!st || !st.s) return;
+  navRestoring = true;
+  try {
+    ['anim', 'cutin'].forEach(k => { if (!$(k).hidden){ $(k).hidden = true; $(k).className = ''; } });
+    if (!st.pd && !$('pdModal').hidden) $('pdModal').hidden = true;
+    const base = {s: st.s, c: st.c, m: st.m, i: st.i};
+    if (JSON.stringify(base) !== JSON.stringify(curNav)){
+      if (st.s === 'result' && st.c) showResult(st.c, st.m);
+      else if (st.s === 'quiz'){ idx = st.i || 0; show('quiz'); renderQ(); }
+      else { show(st.s); if (st.s === 'all' && typeof markZukan === 'function') markZukan(); }
+    }
+    if (st.pd) openProduct(st.pd);
+  } finally { navRestoring = false; }
+});
 resetScore(); buildGrid(); buildTable(); setupShare();
+navPush(navState('intro'));
 $('brandHome').addEventListener('click', () => { if (typeof ans !== 'undefined') ans = []; idx = 0; $('shareModal').hidden = true; show('intro'); });
 $('parade').innerHTML = Object.keys(CH).map(c => '<div>' + charaSVG(c) + '</div>').join('');
 </script>
