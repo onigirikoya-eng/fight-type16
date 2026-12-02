@@ -20,11 +20,11 @@
 .mans li i{width:12px;height:12px;border-radius:50%;flex:0 0 auto;border:1.5px solid rgba(58,26,8,.6)}
 .mans li.ph{background:none;border-style:dashed;color:var(--muted);font-weight:500;animation:none}
 @keyframes mchip{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
-.mstage{min-height:300px}
+.mstage{min-height:300px;overflow-x:hidden;overflow-y:visible;padding:2px}
 .mq2{animation:mslide .35s cubic-bezier(.2,.9,.3,1) both}
 @keyframes mslide{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 .mq2 h2{text-wrap:balance;font-family:var(--display);font-weight:400;font-size:22px;text-align:center;margin:8px 0 14px;line-height:1.35}
-.mcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mcard2{background:var(--surface);border:1px solid var(--line);border-radius:16px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;position:relative;padding:10px 6px;transition:transform .12s,border-color .15s,background .15s}
 .mcard2:hover{border-color:var(--accent)}
 .mcard2:active{transform:scale(.96)}
@@ -32,6 +32,8 @@
 .mcard2.on::after{content:'✓';position:absolute;top:7px;right:9px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;display:grid;place-items:center}
 .mcard2.wide{grid-column:1/-1;min-height:84px;flex-direction:row;gap:12px}
 .mcard2 svg{width:40px;height:40px}
+.mcard2 span{font-size:14px;line-height:1.4;text-align:center}
+.pw.pw{word-break:keep-all;overflow-wrap:break-word}
 .mcard2 small{font-weight:500;font-size:12px;color:var(--muted)}
 .mdone{text-align:center;padding:4px 0 10px;animation:mslide .4s both}
 .mdone b{display:block;font-family:var(--display);font-weight:400;font-size:24px;color:var(--accent)}
@@ -93,6 +95,7 @@
 #anim svg.sc{position:absolute;inset:0;width:100%;height:100%}
 #anim .skip{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,.6)}
 #anim *{transform-box:fill-box}
+#anim [transform]{transform-box:view-box;transform-origin:0 0}
 #anim .shake{animation:ashake .3s 1.55s linear both}
 #anim .who{transform-origin:center;animation:aslide .55s cubic-bezier(.2,1.2,.4,1) both}
 #anim .cap1{animation:afade .4s .2s both,afadeout .2s .75s forwards}
@@ -312,7 +315,7 @@ textarea.cp{width:100%;min-height:150px;font:inherit;font-size:13px;background:v
 .zc .zb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .zc .zn{font-family:var(--body);font-weight:700;font-size:14.5px;line-height:1.45}
 .ztags{display:block;line-height:1}.ztags .zk{margin:0 4px 4px 0;vertical-align:top}
-.zk{display:inline-block;font-family:var(--body);font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.03em;padding:2px 8px;border-radius:4px;border:1px solid;height:auto;flex:0 0 auto;background:var(--surface)}
+.zk{display:inline-block;white-space:nowrap;font-family:var(--body);font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.03em;padding:2px 8px;border-radius:4px;border:1px solid;height:auto;flex:0 0 auto;background:var(--surface)}
 .zk.q{color:#1B3F8F;border-color:#1B3F8F}.zk.f{color:#5B6877;border-color:#B8C2CE}.zk.r{color:#C0392B;border-color:#C0392B}.zk.o{color:#9A6B00;border-color:#C99A2E}
 .zc .zt{margin-top:auto;font-size:11.5px;font-weight:700;color:var(--accent)}
 .mbox.pd{max-width:520px;padding:18px 18px 20px;gap:10px}
@@ -1478,13 +1481,13 @@ const ANIM = {
     svg: code => {
       const c = CH[code].c, n = T[code].n;
       // キャラ: x20 y200 幅170(1単位=1.4167px)。ライフルは胸の高さ y≈396
-      return '<svg class="sc" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+      return '<svg class="sc" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
       '<defs><radialGradient id="abg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1D2B44"/><stop offset="1" stop-color="#070B14"/></radialGradient>' +
-      '<mask id="amask"><rect width="400" height="720" fill="#fff"/><circle cx="200" cy="330" r="150" fill="#000"/></mask>' +
+      '<mask id="amask"><rect x="-600" y="-400" width="1600" height="1520" fill="#fff"/><circle cx="200" cy="330" r="150" fill="#000"/></mask>' +
       '<clipPath id="aclip"><circle cx="200" cy="330" r="150"/></clipPath></defs>' +
       '<g class="shake">' +
-        '<rect width="400" height="720" fill="url(#abg)"/>' +
-        '<path d="M0 470 H400" stroke="#2C3B55" stroke-width="2"/>' +
+        '<rect x="-600" y="-400" width="1600" height="1520" fill="url(#abg)"/>' +
+        '<path d="M-600 470 H1000" stroke="#2C3B55" stroke-width="2"/>' +
         '<text class="cap1" x="200" y="150" text-anchor="middle" fill="#fff" font-size="22" style="font-family:var(--display)" letter-spacing="4">狙いは、ひとつ。</text>' +
         // 的(遠く)
         '<g class="tgt"><path d="M352 420 V470 M340 470 H364" stroke="#5B6877" stroke-width="4" stroke-linecap="round"/>' +
@@ -1510,7 +1513,7 @@ const ANIM = {
           '<g clip-path="url(#aclip)"><rect x="50" y="180" width="300" height="300" fill="#2A3A55"/>' +
             '<g class="aim"><path d="M200 400 V520" stroke="#5B6877" stroke-width="10"/><circle cx="200" cy="330" r="96" fill="#fff" stroke="#14202E" stroke-width="4"/><circle cx="200" cy="330" r="70" fill="'+c+'"/><circle cx="200" cy="330" r="44" fill="#fff"/><circle cx="200" cy="330" r="18" fill="'+c+'"/></g>' +
           '</g>' +
-          '<rect width="400" height="720" fill="#05080E" mask="url(#amask)"/>' +
+          '<rect x="-600" y="-400" width="1600" height="1520" fill="#05080E" mask="url(#amask)"/>' +
           '<circle cx="200" cy="330" r="150" fill="none" stroke="#14202E" stroke-width="10"/>' +
           '<g class="ret" stroke="#14202E" stroke-width="2.5"><path d="M50 330 H180 M220 330 H350 M200 180 V310 M200 350 V480"/><circle cx="200" cy="330" r="22" fill="none"/></g>' +
           '<text class="lock" x="200" y="520" text-anchor="middle" fill="#FF3B3B" font-size="20" style="font-family:var(--display)" letter-spacing="6">LOCK ON</text>' +
@@ -1520,7 +1523,7 @@ const ANIM = {
         '<text class="t1" x="200" y="600" text-anchor="middle" fill="#fff" font-size="52" style="font-family:var(--display)" stroke="'+c+'" stroke-width="3" paint-order="stroke">'+n.slice(0,4)+'</text>' +
         '<text class="t2" x="200" y="664" text-anchor="middle" fill="#fff" font-size="52" style="font-family:var(--display)" stroke="'+c+'" stroke-width="3" paint-order="stroke">'+n.slice(4)+'</text>' +
       '</g>' +
-      '<rect class="fl" width="400" height="720" fill="#fff"/>' +
+      '<rect class="fl" x="-600" y="-400" width="1600" height="1520" fill="#fff"/>' +
       '</svg><span class="skip">タップでスキップ</span>';
     },
     sound: () => {
@@ -1546,9 +1549,9 @@ function sceneMk(cfg){
       const c = CH[code].c, n = T[code].n, [a, b] = cfg.split, fs = Math.min(52, Math.floor(360 / Math.max(a.length, b.length)));
       const ch = cfg.char;
       return '<style>' + cfg.css + '</style>' +
-      '<svg class="sc k-' + code + '" style="--hit:' + cfg.hit + 's" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+      '<svg class="sc k-' + code + '" style="--hit:' + cfg.hit + 's" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
       '<defs><radialGradient id="gbg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="' + cfg.bg[0] + '"/><stop offset="1" stop-color="' + cfg.bg[1] + '"/></radialGradient></defs>' +
-      '<g class="gshake"><rect width="400" height="720" fill="url(#gbg)"/>' +
+      '<g class="gshake"><rect x="-600" y="-400" width="1600" height="1520" fill="url(#gbg)"/>' +
         (cfg.back ? cfg.back(code, c) : '') +
         '<g class="who' + (ch.cls ? ' ' + ch.cls : '') + '">' + charaNest(code, ch.x, ch.y, ch.w) + (ch.over ? ch.over(code) : '') + '</g>' +
         (cfg.front ? cfg.front(code, c) : '') +
@@ -1556,7 +1559,7 @@ function sceneMk(cfg){
         '<text class="gt0" x="200" y="560" text-anchor="middle" fill="#E6ECF3" font-size="15" style="font-family:var(--body)" letter-spacing="3">あなたの頑張り方は</text>' +
         '<text class="gt1" x="200" y="616" text-anchor="middle" fill="#fff" font-size="' + fs + '" style="font-family:var(--display)" stroke="' + c + '" stroke-width="3" paint-order="stroke">' + a + '</text>' +
         '<text class="gt2" x="200" y="' + (616 + fs + 10) + '" text-anchor="middle" fill="#fff" font-size="' + fs + '" style="font-family:var(--display)" stroke="' + c + '" stroke-width="3" paint-order="stroke">' + b + '</text>' +
-      '</g><rect class="gfl" width="400" height="720" fill="' + (cfg.flash || '#fff') + '"/></svg><span class="skip">タップでスキップ</span>';
+      '</g><rect class="gfl" x="-600" y="-400" width="1600" height="1520" fill="' + (cfg.flash || '#fff') + '"/></svg><span class="skip">タップでスキップ</span>';
     },
     sound: () => {
       const t0 = actx.currentTime + .02, out = actx.createGain(); out.gain.value = .9; out.connect(actx.destination);
@@ -1629,7 +1632,7 @@ ANIM.ASFR = sceneMk({
     '@keyframes sgoal{0%{opacity:0;transform:scale(.2) rotate(-6deg)}70%{opacity:1}100%{opacity:0;transform:scale(1.15) rotate(-6deg)}}',
   back: (code, c) =>
     // 覚醒の赤い光
-    '<rect class="red" width="400" height="720" fill="#B3261E"/>' +
+    '<rect class="red" x="-600" y="-400" width="1600" height="1520" fill="#B3261E"/>' +
     '<g class="rays"><g transform="translate(115 420)">' + Array.from({length: 18}, (_, i) => '<path d="M0 0 L' + (420 * Math.cos(i * Math.PI / 9)).toFixed(0) + ' ' + (420 * Math.sin(i * Math.PI / 9)).toFixed(0) + ' L' + (420 * Math.cos(i * Math.PI / 9 + .09)).toFixed(0) + ' ' + (420 * Math.sin(i * Math.PI / 9 + .09)).toFixed(0) + 'Z" fill="rgba(255,190,80,.13)"/>').join('') + '</g></g>' +
     '<circle class="aura" cx="115" cy="430" r="120" fill="url(#saur)"/>' +
     '<defs><radialGradient id="saur"><stop offset="0" stop-color="#FFB347" stop-opacity=".75"/><stop offset=".6" stop-color="#FF5A1F" stop-opacity=".35"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></radialGradient></defs>' +
@@ -1642,7 +1645,7 @@ ANIM.ASFR = sceneMk({
       '<text class="dg' + (i === A.length - 1 ? ' last' : '') + '" style="--a:' + d[1] + 's;--b:' + d[2] + 's" x="200" y="174" text-anchor="middle" font-size="46" fill="' + (i === A.length - 1 ? '#FF3B30' : '#7CF2B6') + '" style="font-family:var(--display)" letter-spacing="2">' + d[0] + '</text>').join('') +
     '<text class="done" x="200" y="172" text-anchor="middle" font-size="36" fill="#2BD47D" style="font-family:var(--display)">提出完了!</text></g>' +
     // 地面とゴール
-    '<path d="M0 530 H400" stroke="#4A2A24" stroke-width="3"/><path d="M0 544 H400" stroke="#3A2024" stroke-width="1.5" stroke-dasharray="16 12"/>' +
+    '<path d="M-600 530 H1000" stroke="#4A2A24" stroke-width="3"/><path d="M-600 544 H1000" stroke="#3A2024" stroke-width="1.5" stroke-dasharray="16 12"/>' +
     '<g class="net"><path d="M300 404 H394 V528 H300 Z" fill="rgba(255,255,255,.05)"/>' +
     '<path d="M316 404 V528 M332 404 V528 M348 404 V528 M364 404 V528 M380 404 V528 M300 424 H394 M300 444 H394 M300 464 H394 M300 484 H394 M300 504 H394" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/></g>' +
     '<path d="M300 528 V404 H394" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>' +
@@ -1719,7 +1722,7 @@ ANIM.BTPJ = sceneMk({
   back: (code, c) =>
     [[40,80],[90,150],[320,70],[360,170],[150,40],[270,120]].map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.8" fill="#fff" opacity=".7"/>').join('') +
     '<path class="beam" d="M200 297 L560 230 L560 364 Z" fill="rgba(255,236,150,.32)"/>' +
-    '<rect y="500" width="400" height="220" fill="#0B2347"/>' +
+    '<rect x="-600" y="500" width="1600" height="620" fill="#0B2347"/>' +
     '<path class="wv" d="M0 506 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#2D5D99" stroke-width="3"/>' +
     '<ellipse cx="200" cy="510" rx="92" ry="20" fill="#3A4354" stroke="#14202E" stroke-width="2.5"/>',
   front: (code, c) =>
@@ -1751,7 +1754,7 @@ ANIM.ATFJ = sceneMk({
     return bursts.map((b, k) => '<g class="bs" style="--d:' + b[3] + 's">' +
       Array.from({length: 18}, (_, i) => { const a = i * Math.PI * 2 / 18, r1 = 20 * b[2], r2 = 110 * b[2];
         return '<path d="M' + (b[0] + r1 * Math.cos(a)).toFixed(1) + ' ' + (b[1] + r1 * Math.sin(a)).toFixed(1) + ' L' + (b[0] + r2 * Math.cos(a)).toFixed(1) + ' ' + (b[1] + r2 * Math.sin(a)).toFixed(1) + '" stroke="' + cols[(i + k) % 6] + '" stroke-width="' + (4 * b[2] + 1) + '" stroke-linecap="round"/><circle cx="' + (b[0] + (r2 + 10) * Math.cos(a)).toFixed(1) + '" cy="' + (b[1] + (r2 + 10) * Math.sin(a)).toFixed(1) + '" r="' + (4 * b[2]) + '" fill="' + cols[(i + k + 2) % 6] + '"/>'; }).join('') + '</g>').join('') +
-      '<path d="M0 560 H400" stroke="#2A2350" stroke-width="3"/>';
+      '<path d="M-600 560 H1000" stroke="#2A2350" stroke-width="3"/>';
   },
   front: (code, c) => '<g class="rk"><path d="M200 300 v46" stroke="#FFD23F" stroke-width="5" stroke-dasharray="6 5" stroke-linecap="round"/><circle cx="200" cy="294" r="10" fill="#FFF3B0"/><circle cx="200" cy="294" r="18" fill="#FFF3B0" opacity=".3"/></g>',
   sound: S => {
@@ -1779,7 +1782,7 @@ ANIM.BSPR = sceneMk({
     [['1', .25, .55], ['30', .55, .8], ['100', .8, 1.05], ['200', 1.05, 1.25], ['365', 1.25, 9]].map((d, i, arr) => '<text class="dn' + (i === arr.length - 1 ? ' last' : '') + '" style="--a:' + d[1] + 's;--b:' + d[2] + 's" x="200" y="212" text-anchor="middle" font-size="64" fill="#14202E" style="font-family:var(--display)">' + d[0] + '</text>').join('') +
     '<text x="262" y="236" text-anchor="middle" font-size="15" fill="#14202E" style="font-family:var(--body);font-weight:700">日目</text>' +
     '<g class="stp"><circle cx="252" cy="160" r="24" fill="none" stroke="#D93A26" stroke-width="4"/><text x="252" y="168" text-anchor="middle" font-size="22" fill="#D93A26" style="font-family:var(--display)">済</text></g>' +
-    '<path d="M0 560 H400" stroke="#2F4A2C" stroke-width="3"/>',
+    '<path d="M-600 560 H1000" stroke="#2F4A2C" stroke-width="3"/>',
   front: (code, c) =>
     '<g class="bar"><rect x="70" y="456" width="260" height="10" rx="5" fill="#9AA6B4" stroke="#14202E" stroke-width="2"/>' +
     '<rect x="52" y="430" width="22" height="62" rx="5" fill="#2B3442" stroke="#14202E" stroke-width="2"/><rect x="326" y="430" width="22" height="62" rx="5" fill="#2B3442" stroke="#14202E" stroke-width="2"/>' +
@@ -1792,34 +1795,80 @@ ANIM.BSPR = sceneMk({
   }
 });
 
-// 没入クラフター: 通知が消えて自分の世界に→ブロックを組み上げて完成
+// 没入クラフター: 通知だらけの部屋→ヘッドホンでゾーンに入る→リズムに乗ってトンテンカン→ロボットが完成して動き出す
 ANIM.ASPJ = sceneMk({
-  hit: 1.9, split: ['没入', 'クラフター'], cap: 'ここから先は、自分の世界。', bg: ['#2A2346', '#07060F'],
-  char: {x: 30, y: 290, w: 160},
-  css: '#anim .k-ASPJ .nz{opacity:0;animation:ain .15s calc(.15s + var(--i) * .08s) forwards,cfly .45s calc(.75s + var(--i) * .04s) ease-in forwards}' +
-       '#anim .k-ASPJ .spot{opacity:0;animation:ain .5s .8s forwards}' +
-       '#anim .k-ASPJ .dim{opacity:0;animation:ain .5s .8s forwards}' +
-       '#anim .k-ASPJ .bk{opacity:0;animation:cdrop .3s var(--d) cubic-bezier(.3,0,.4,1.4) both}' +
-       '#anim .k-ASPJ .sp{opacity:0;transform-origin:center;animation:apop .35s calc(var(--hit) + var(--i) * .06s) both,ctw .5s calc(var(--hit) + .4s) ease-in-out infinite alternate}' +
-       '@keyframes cfly{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}' +
-       '@keyframes cdrop{0%{opacity:1;transform:translateY(-140px)}100%{opacity:1;transform:none}}' +
-       '@keyframes ctw{to{transform:scale(.6);opacity:.6}}',
-  back: (code, c) =>
-    '<rect class="dim" width="400" height="720" fill="#000" opacity=".45"/>' +
-    '<path class="spot" d="M170 0 H230 L330 560 H70 Z" fill="rgba(255,240,190,.13)"/>' +
-    [['ピコン', 70, 170, '-140px', '-60px'], ['通知 3件', 300, 150, '140px', '-80px'], ['既読まだ?', 330, 250, '150px', '20px'], ['LINE', 60, 260, '-150px', '30px'], ['ねえ', 210, 200, '0px', '-160px']].map((n, i) =>
-      '<g class="nz" style="--i:' + i + ';--dx:' + n[3] + ';--dy:' + n[4] + '"><rect x="' + (n[1] - 46) + '" y="' + (n[2] - 18) + '" width="92" height="32" rx="16" fill="#fff" stroke="#14202E" stroke-width="2"/><text x="' + n[1] + '" y="' + (n[2] + 4) + '" text-anchor="middle" font-size="14" fill="#14202E" style="font-family:var(--body);font-weight:700">' + n[0] + '</text></g>').join('') +
-    '<rect x="200" y="486" width="186" height="12" rx="3" fill="#8A5A34" stroke="#14202E" stroke-width="2"/><path d="M216 498 V560 M370 498 V560" stroke="#8A5A34" stroke-width="8"/>',
+  hit: 2.6, split: ['没入', 'クラフター'], cap: '', bg: ['#2E2A44', '#08070F'],
+  char: {x: 22, y: 300, w: 150, cls: 'cr',
+    // 手に持ったハンマー(手首を軸に振る)
+    over: () => '<g class="ham"><path d="M150 472 L206 418" stroke="#8A5A34" stroke-width="9" stroke-linecap="round"/><rect x="181" y="404" width="50" height="28" rx="5" fill="#C9D2DE" stroke="#14202E" stroke-width="3" transform="rotate(46 206 418)"/><rect x="181" y="404" width="10" height="28" rx="3" fill="#9AA6B4" stroke="#14202E" stroke-width="3" transform="rotate(46 206 418)"/></g>'},
+  css:
+    '#anim .k-ASPJ .nz{opacity:0;transform-origin:center;animation:apop .25s calc(.1s + var(--i) * .1s) both,cfly .4s calc(.85s + var(--i) * .03s) ease-in forwards}' +
+    '#anim .k-ASPJ .room{animation:cdim .5s .85s forwards}' +
+    '#anim .k-ASPJ .spot{opacity:0;animation:ain .4s .9s forwards}' +
+    '#anim .k-ASPJ .zone{opacity:0;transform-origin:center;animation:czone .9s .9s both}' +
+    '#anim .k-ASPJ .cr{animation:aslide .5s cubic-bezier(.2,1.2,.4,1) both,cbob .28s 1.1s ease-in-out 5}' +
+    '#anim .k-ASPJ .ham{transform-box:view-box;transform-origin:150px 472px;animation:cswing .28s 1.1s cubic-bezier(.5,0,.4,1) 5}' +
+    '#anim .k-ASPJ .nt{opacity:0;animation:cnote 1.6s var(--d) ease-out infinite}' +
+    '#anim .k-ASPJ .pt{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:cbuild .25s var(--d) cubic-bezier(.3,1.6,.5,1) forwards}' +
+    '#anim .k-ASPJ .spk{opacity:0;transform-box:fill-box;transform-origin:center;animation:aburst .35s var(--d) ease-out both}' +
+    '#anim .k-ASPJ .eye{fill:#3A3F55;animation:ceye .1s var(--hit) forwards}' +
+    '#anim .k-ASPJ .bot{transform-box:fill-box;transform-origin:50% 100%;animation:cdance .3s calc(var(--hit) + .15s) ease-in-out 6 alternate}' +
+    '#anim .k-ASPJ .arm{transform-box:fill-box;transform-origin:0% 100%;animation:cwave .25s calc(var(--hit) + .15s) ease-in-out 8 alternate}' +
+    '#anim .k-ASPJ .glow{opacity:0;transform-origin:center;animation:aburst .7s var(--hit) ease-out both}' +
+    '#anim .k-ASPJ .done{opacity:0;transform-origin:center;animation:apop .35s calc(var(--hit) + .05s) both,aout .3s calc(var(--hit) + .9s) forwards}' +
+    '@keyframes cfly{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}' +
+    '@keyframes cdim{to{opacity:.18}}' +
+    '@keyframes czone{0%{opacity:0;transform:scale(2.2)}30%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:scale(1.05)}}' +
+    '@keyframes cbob{50%{transform:translate(6px,4px) rotate(4deg)}}' +
+    '@keyframes cswing{0%{transform:rotate(-55deg)}55%{transform:rotate(18deg)}100%{transform:rotate(-55deg)}}' +
+    '@keyframes cnote{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),-70px) rotate(20deg)}}' +
+    '@keyframes cbuild{0%{opacity:1;transform:scale(1,0)}100%{opacity:1;transform:none}}' +
+    '@keyframes ceye{to{fill:#7CF2FF}}' +
+    '@keyframes cdance{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-4px)}}' +
+    '@keyframes cwave{from{transform:rotate(0)}to{transform:rotate(-40deg)}}',
+  back: (code, c) => {
+    // ハンマーが当たる瞬間(5回)
+    const hits = [1.24, 1.52, 1.8, 2.08, 2.36];
+    return '<g class="room">' +
+      // 工房の壁: 道具かけ・棚・窓
+      '<rect x="-600" y="120" width="1600" height="360" fill="#3A3452"/>' +
+      '<rect x="30" y="140" width="150" height="96" rx="6" fill="#2A2540" stroke="#4A4466" stroke-width="3"/>' +
+      [[52, 'M52 156v40M44 156h16'], [84, 'M84 156l10 40M80 156h8'], [118, 'M118 156v30a6 6 0 0 0 12 0v-30'], [152, 'M146 156h12v14h-12zM152 170v30']].map(t => '<path d="' + t[1] + '" stroke="#9AA6B4" stroke-width="4" fill="none" stroke-linecap="round"/>').join('') +
+      '<rect x="250" y="140" width="110" height="80" rx="4" fill="#1D2B44" stroke="#4A4466" stroke-width="4"/><path d="M305 140v80M250 180h110" stroke="#4A4466" stroke-width="3"/><circle cx="335" cy="160" r="8" fill="#FFE98A" opacity=".7"/>' +
+      '<rect x="200" y="250" width="160" height="10" fill="#5A4636"/><rect x="214" y="226" width="22" height="24" fill="#FF8A5B"/><rect x="244" y="232" width="30" height="18" fill="#5BC0FF"/><circle cx="296" cy="240" r="10" fill="#FFD23F"/>' +
+      '</g>' +
+      // 通知の嵐
+      [['ピコン', 80, 300, '-160px', '-40px'], ['通知 12件', 300, 290, '160px', '-60px'], ['既読まだ?', 310, 360, '170px', '20px'], ['LINE', 70, 380, '-170px', '30px'], ['ねえ今ひま?', 200, 110, '0px', '-160px'], ['締切どう?', 120, 220, '-120px', '-120px']].map((n, i) =>
+        '<g class="nz" style="--i:' + i + ';--dx:' + n[3] + ';--dy:' + n[4] + '"><rect x="' + (n[1] - 52) + '" y="' + (n[2] - 18) + '" width="104" height="32" rx="16" fill="#fff" stroke="#14202E" stroke-width="2"/><circle cx="' + (n[1] + 46) + '" cy="' + (n[2] - 16) + '" r="7" fill="#D93A26"/><text x="' + n[1] + '" y="' + (n[2] + 4) + '" text-anchor="middle" font-size="14" fill="#14202E" style="font-family:var(--body);font-weight:700">' + n[0] + '</text></g>').join('') +
+      // スポットライトとZONE表示
+      '<path class="spot" d="M150 -40 H250 L370 560 H30 Z" fill="rgba(255,240,190,.12)"/>' +
+      '<text class="zone" x="200" y="150" text-anchor="middle" font-size="58" fill="#7CF2FF" stroke="#14202E" stroke-width="3" paint-order="stroke" style="font-family:var(--display)" letter-spacing="6">ZONE</text>' +
+      // 作業台
+      '<rect x="168" y="480" width="200" height="14" rx="3" fill="#8A5A34" stroke="#14202E" stroke-width="2.5"/><path d="M184 494V556M352 494V556" stroke="#8A5A34" stroke-width="9"/>' +
+      // ロボットのパーツ(ハンマーの音に合わせて1つずつできあがる)
+      '<g class="bot">' +
+        '<g class="pt" style="--d:' + hits[0] + 's"><rect x="236" y="458" width="88" height="22" rx="5" fill="#5B6877" stroke="#14202E" stroke-width="2.5"/></g>' +
+        '<g class="pt" style="--d:' + hits[1] + 's"><rect x="246" y="412" width="68" height="46" rx="8" fill="' + c + '" stroke="#14202E" stroke-width="2.5"/><circle cx="280" cy="435" r="8" fill="#FFD23F" stroke="#14202E" stroke-width="2"/></g>' +
+        '<g class="pt" style="--d:' + hits[2] + 's"><g class="arm"><rect x="314" y="398" width="12" height="30" rx="6" fill="' + c + '" stroke="#14202E" stroke-width="2.5"/></g><rect x="234" y="416" width="12" height="30" rx="6" fill="' + c + '" stroke="#14202E" stroke-width="2.5"/></g>' +
+        '<g class="pt" style="--d:' + hits[3] + 's"><rect x="252" y="370" width="56" height="42" rx="10" fill="#E6ECF3" stroke="#14202E" stroke-width="2.5"/><circle class="eye" cx="270" cy="390" r="6"/><circle class="eye" cx="290" cy="390" r="6"/></g>' +
+        '<g class="pt" style="--d:' + hits[4] + 's"><path d="M280 370V350" stroke="#14202E" stroke-width="3"/><circle cx="280" cy="346" r="7" fill="#FF5A8A" stroke="#14202E" stroke-width="2"/></g>' +
+      '</g>' +
+      // 火花
+      hits.map(t => '<g class="spk" style="--d:' + t + 's"><g transform="translate(232 452)">' + [0, 1, 2, 3, 4, 5].map(k => '<path d="M' + (8 * Math.cos(k * 1.05 - 2)).toFixed(1) + ' ' + (8 * Math.sin(k * 1.05 - 2)).toFixed(1) + ' L' + (26 * Math.cos(k * 1.05 - 2)).toFixed(1) + ' ' + (26 * Math.sin(k * 1.05 - 2)).toFixed(1) + '" stroke="#FFD23F" stroke-width="3.5" stroke-linecap="round"/>').join('') + '</g></g>').join('') +
+      '<circle class="glow" cx="280" cy="420" r="120" fill="none" stroke="#7CF2FF" stroke-width="6"/>' +
+      '<text class="done" x="280" y="320" text-anchor="middle" font-size="26" fill="#FFE14A" stroke="#14202E" stroke-width="3" paint-order="stroke" style="font-family:var(--display)">完成!</text>';
+  },
   front: (code, c) =>
-    '<g class="bk" style="--d:1.0s"><rect x="250" y="446" width="76" height="40" rx="4" fill="' + c + '" stroke="#14202E" stroke-width="2.5"/></g>' +
-    '<g class="bk" style="--d:1.25s"><rect x="262" y="412" width="52" height="34" rx="4" fill="#FFD23F" stroke="#14202E" stroke-width="2.5"/><circle cx="278" cy="429" r="5" fill="#14202E"/><circle cx="298" cy="429" r="5" fill="#14202E"/></g>' +
-    '<g class="bk" style="--d:1.5s"><path d="M258 412 L288 378 L318 412 Z" fill="#5BC0FF" stroke="#14202E" stroke-width="2.5"/></g>' +
-    [[240, 380], [340, 396], [288, 352], [336, 460], [238, 452]].map((q, i) => '<path class="sp" style="--i:' + i + '" d="M' + q[0] + ' ' + (q[1] - 10) + ' l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" fill="#FFF3B0"/>').join(''),
+    // ヘッドホンから流れる音符
+    [[96, 330, 1.0, '-30px'], [130, 322, 1.35, '20px'], [90, 336, 1.7, '-10px'], [126, 328, 2.05, '30px']].map(n => '<text class="nt" style="--d:' + n[2] + 's;--x:' + n[3] + '" x="' + n[0] + '" y="' + n[1] + '" font-size="24" fill="#7CF2FF">♪</text>').join(''),
   sound: S => {
-    [.15, .23, .31, .39, .47].forEach((t, i) => S.tone(t, 1300 + i * 180, .12, 'sine', .14));   // ピコン
-    S.noise(.75, .5, 'lowpass', 1200, .7, .25); S.tone(.75, 600, .5, 'sine', .12, 120);         // スーッ(静かになる)
-    [1.25, 1.5, 1.75].forEach(t => { S.tone(t, 520, .1, 'triangle', .35); S.noise(t, .05, 'bandpass', 1500, 2, .35); }); // コトッ
-    [1568, 2093, 2637, 3136].forEach((f, i) => S.tone(1.9 + i * .06, f, .4, 'sine', .12));    // キラッ
+    [.1, .2, .3, .4, .5, .6].forEach((t, i) => S.tone(t, 1300 + (i % 3) * 220, .1, 'sine', .14));      // ピコン×6
+    S.noise(.85, .45, 'lowpass', 1500, .7, .3); S.tone(.85, 700, .45, 'sine', .12, 120);              // スーッ(静かになる)
+    S.tone(.95, 1760, .5, 'triangle', .12); S.tone(.95, 2640, .4, 'sine', .08);                       // キーン(ZONE)
+    for (let k = 0; k < 9; k++){ const t = 1.1 + k * .14; if (k % 2 === 0) S.tone(t, 60, .12, 'sine', .45, 40); else S.noise(t, .03, 'highpass', 6000, 1, .12); } // ドン・チッ(ゾーンのビート)
+    [1.24, 1.52, 1.8, 2.08, 2.36].forEach((t, i) => { S.tone(t, 900 + i * 60, .14, 'triangle', .3); S.tone(t, 1900 + i * 90, .1, 'sine', .12); S.noise(t, .04, 'bandpass', 2500, 2, .35); }); // カン!
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => S.tone(2.6 + i * .06, f, .45, 'triangle', .14)); // 完成
+    for (let i = 0; i < 4; i++) S.tone(2.85 + i * .12, 1400 + (i % 2) * 400, .08, 'square', .05);    // ピポパポ(ロボ)
   }
 });
 
@@ -1923,7 +1972,7 @@ ANIM.ATFR = sceneMk({
        '@keyframes ctp1{to{transform:translate(30px,-40px) rotate(-50deg)}}' +
        '@keyframes ctp2{to{transform:translate(30px,40px) rotate(50deg)}}',
   back: (code, c) =>
-    '<path d="M0 548 H400" stroke="#2D4E70" stroke-width="3"/>' +
+    '<path d="M-600 548 H1000" stroke="#2D4E70" stroke-width="3"/>' +
     [['3', .2], ['2', .45], ['1', .7], ['GO!', .95]].map(n => '<text class="cn" style="--d:' + n[1] + 's" x="200" y="250" text-anchor="middle" font-size="' + (n[0] === 'GO!' ? 92 : 110) + '" fill="' + (n[0] === 'GO!' ? '#FFE14A' : '#fff') + '" style="font-family:var(--display)">' + n[0] + '</text>').join('') +
     '<g class="sl" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-linecap="round"><path d="M10 380 H140 M30 430 H190 M0 480 H150 M40 520 H220"/></g>' +
     '<path d="M352 380 V548" stroke="#9AA6B4" stroke-width="6"/>' +
@@ -1997,7 +2046,7 @@ ANIM.BSFR = sceneMk({
     [0, 1, 2, 3, 4].map(i => '<path class="ln" style="--d:' + (.3 + i * .22) + 's" d="M236 ' + (452 + i * 7) + ' h' + (100 - (i % 2) * 20) + '" stroke="#5B6877" stroke-width="2"/>').join('') +
     '<g class="pen"><path d="M236 446 l20 -26 l6 4 l-20 26 Z" fill="#FFD23F" stroke="#14202E" stroke-width="2"/></g>' +
     '<path d="M336 300 L360 486 M300 300 h72" stroke="#3A4354" stroke-width="5"/><path d="M292 300 L380 300 L360 330 L312 330 Z" fill="#FFD23F" stroke="#14202E" stroke-width="2"/>',
-  front: (code, c) => '<rect class="dark" width="400" height="720" fill="#000" opacity=".55" style="pointer-events:none"/><path class="dark" d="M312 330 L250 486 H386 L360 330 Z" fill="rgba(255,230,140,.18)"/>',
+  front: (code, c) => '<rect class="dark" x="-600" y="-400" width="1600" height="1520" fill="#000" opacity=".55" style="pointer-events:none"/><path class="dark" d="M312 330 L250 486 H386 L360 330 Z" fill="rgba(255,230,140,.18)"/>',
   sound: S => {
     for (let i = 0; i < 18; i++) S.noise(.3 + i * .06, .04, 'highpass', 5000, 1, .12);   // カリカリ
     S.noise(1.5, .03, 'highpass', 2500, 1, .6); S.tone(1.5, 1200, .04, 'square', .1);    // カチッ(明かり)
@@ -2042,7 +2091,7 @@ ANIM.BTFR = sceneMk({
        '@keyframes rgo{to{transform:translateX(320px)}}' +
        '@keyframes csl{0%,100%{opacity:0}30%,70%{opacity:1}}',
   back: (code, c) =>
-    '<path d="M0 548 H400" stroke="#2D4E70" stroke-width="3"/><path d="M0 560 H400" stroke="#2D4E70" stroke-width="1.5" stroke-dasharray="14 10"/>' +
+    '<path d="M-600 548 H1000" stroke="#2D4E70" stroke-width="3"/><path d="M-600 560 H1000" stroke="#2D4E70" stroke-width="1.5" stroke-dasharray="14 10"/>' +
     '<g class="sl" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-linecap="round"><path d="M150 420 H260 M170 470 H290 M140 510 H250"/></g>',
   front: (code, c) =>
     '<g class="rn">' + miniBottle(250, 500, 1.6, '#5BC0FF', 'dot') + '</g>' +
@@ -2285,7 +2334,36 @@ window.addEventListener('popstate', e => {
   } finally { navRestoring = false; }
 });
 resetScore(); buildGrid(); buildTable(); setupShare();
+
+// 日本語の改行を、単語や文節の切れ目でだけ起こす(「縁の下マ/ネージャー」のような切れ方を防ぐ)
+const PW_SEG = (typeof Intl !== 'undefined' && Intl.Segmenter) ? new Intl.Segmenter('ja', {granularity: 'word'}) : null;
+function pwPhrases(t){
+  if (!PW_SEG) return [t];
+  const out = [];
+  for (const {segment: g} of PW_SEG.segment(t)){
+    const n = out.length, prev = out[n - 1];
+    if (!n){ out.push(g); continue; }
+    const hira = /^[ぁ-ゟー]+$/.test(g), punc = /^[、。，．！？!?」』）)・…ー〜:：\s×\/]+$/.test(g);
+    if (punc || (hira && !/[、。!?！？]$/.test(prev)) || (/の$/.test(prev) && /^[一-鿿]$/.test(g)) || /[「『（(\s×\/]$/.test(prev) || /^[0-9０-９]+$/.test(prev) && /^[一-鿿ぁ-ゟ]/.test(g)) out[n - 1] += g;
+    else out.push(g);
+  }
+  return out;
+}
+const PW_SEL = '.zt,.pdtype b,.blk li,#pwhy,.mtx span,#xmwhy,#rname,#rcname,.lq,.mq2 h2,#xmname,#xmission,#couponBtn,#pmain,#tname,#twhy,.card b,.zn,.pdname,.pdcatch,.hstr,#hstr,.mcard2 span,.mdone b,.pdsum,#rdesc,.rows dd';
+function pwEsc(t){ return t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function pwAll(){
+  document.querySelectorAll(PW_SEL).forEach(el => {
+    if (el.closest('#anim,#cutin')) return;
+    if ([...el.children].some(c => c.tagName !== 'WBR' && c.tagName !== 'BR')) return;
+    const t = el.textContent; if (!t.trim() || el.dataset.pw === t) return;
+    el.innerHTML = t.split('\n').map(l => pwPhrases(l).map(pwEsc).join('<wbr>')).join('<br>');
+    el.classList.add('pw'); el.dataset.pw = el.textContent;
+  });
+}
+let pwQueued = false;
+new MutationObserver(() => { if (pwQueued) return; pwQueued = true; requestAnimationFrame(() => { pwQueued = false; pwAll(); }); }).observe(document.body, {childList: true, subtree: true, characterData: true});
 navPush(navState('intro'));
+pwAll();
 $('brandHome').addEventListener('click', () => { if (typeof ans !== 'undefined') ans = []; idx = 0; $('shareModal').hidden = true; show('intro'); });
 $('parade').innerHTML = Object.keys(CH).map(c => '<div>' + charaSVG(c) + '</div>').join('');
 </script>
