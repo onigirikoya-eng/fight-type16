@@ -408,7 +408,7 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
 .blk h3{font-size:13px;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 8px}
 .blk p{margin:0}
 .blk ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
-.blk.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.blk.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .blk .rows div{grid-template-columns:7em 1fr}
 .mcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;color:var(--ink);cursor:pointer}
 .mcard:hover{border-color:var(--accent)}
@@ -423,7 +423,7 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
 .buy{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:12px 14px;border-radius:10px}
 .buy.sub2{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:14px;padding:9px 12px}
 .buy:hover{filter:brightness(1.05)}
-@media (max-width:420px){.blk.two{grid-template-columns:1fr}}
+@media (max-width:520px){.blk.two{grid-template-columns:1fr}}
 
 .share{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;display:flex;flex-direction:column;gap:10px}
 .share h3{font-size:13px;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0}
@@ -609,7 +609,7 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
     <div class="pt" id="zukanTop"><h3 class="zh">リポビタン図鑑</h3><p class="zukan">大正製薬のリポビタンシリーズ全50種類。キャラのマークが付いている商品は、16タイプの誰かの「相棒」です。商品をタップすると、くわしい紹介が見られます。</p><div id="ptb"></div></div>
     <details class="how" style="margin-top:16px"><summary>商品の選び方の考え方</summary><ul>
       <li>「あなたの相棒」は、16タイプに1本ずつ、16種類のリポビタンを割り当てています。一気型(A)は成分が多めのもの、コツコツ型(B)は毎日続けやすいもの(低カロリー・ゼリー)、みんな型(T)は配りやすいもの・運動シーン向けを中心にしています</li>
-      <li>「今夜はこれ」は、最後の4問の答えから、コンビニで見つかった種類(店頭調査・2026年11月)の中で選んでいます</li>
+      <li>「今夜はこれ」などのおすすめは、最後の4問の答えから、コンビニで見つかった種類(店頭調査・2026年11月)の中で選んでいます</li>
       <li>寝る前やカフェインをたくさんとった日は、カフェインゼロのリポビタンフィール(ドラッグストア・公式通販)を案内します</li>
       <li>説明は成分・カロリー・カフェイン・風味など、商品の特徴だけで書いています</li></ul></details>
     <div style="margin-top:16px"><button class="ghost" id="backIntro" type="button">診断に戻る</button></div>
@@ -686,10 +686,10 @@ const T = {
  BSFJ:{n:'ゆる継続ハンター', d:'気分で選びつつ、好きなことを長く続けるタイプ。無理なく楽しむ。',
   scene:'趣味、バイト、推し活など、長く続けていること', time:'ちょっと頑張りたい日の、気軽な1本',
   copy:'続けたい毎日に、ちょうどいい1本。', touch:'コンビニのレジ横。お試しサイズでの手軽な購入'},
- BTPR:{n:'縁の下マネージャー', d:'段取りよくメンバーを支え、チームの成果を支えるタイプ。',
+ BTPR:{n:'縁の下マネージャー', d:'段取りよくメンバーを支え、チームを成果へ導くタイプ。',
   scene:'バイトのシフト管理、ゼミの幹事など、まわりを支える場面', time:'みんなを支えたあと、自分にも1本。渡す側にも',
   copy:'支える人にも、1本。', touch:'「ありがとうの1本」ギフト。LINEギフトやメッセージカード付き'},
- BTPJ:{n:'チームの灯台', d:'長く続くチームの雰囲気を守り、みんなが戻れる場所をつくるタイプ。',
+ BTPJ:{n:'チームの灯台', d:'チームの雰囲気を守り、みんなが戻れる場所をつくるタイプ。',
   scene:'サークルやゼミの継続的な活動', time:'いつもの活動の合間に、みんなで',
   copy:'忙しい毎日をサポート。いつものみんなで。', touch:'ゼミ室・部室の常備ボックス(定期お届けの提案)'},
  BTFR:{n:'伴走コーチ', d:'友達の頑張りに気づいて、その場で声をかけて背中を押すタイプ。',
@@ -716,7 +716,7 @@ const PR = {
  'リポビタンクール':['ドリンク 100mL','シリーズ初の冷涼感のある風味','../img/p-cool.png',null,'指定医薬部外品','bin'],
  'リポビタンゼリー':['ゼリー 180g','1袋180kcalのエネルギーチャージ','../img/p-jelly.png',null,'清涼飲料水','pouch'],
  'リポビタンゼリーVC':['ゼリー 150g','ピーチ&マンゴー風味、手軽に栄養摂取','../img/p-jelly-vc.png',null,'清涼飲料水','pouch'],
- 'リポビタンゼリーZERO':['ゼリー 180g','ゼリータイプのZERO(詳細は確認中)','../img/p-jelly-zero.png',null,'清涼飲料水','pouch'],
+ 'リポビタンゼリーZERO':['ゼリー 180g','カロリーゼロ・糖類ゼロ(1袋0kcal)のゼリー','../img/p-jelly-zero.png',null,'清涼飲料水','pouch'],
  'リポビタンゼリー パフォーマンス':['ゼリー 160g','ブドウ糖30g・カフェイン80mg配合、ラムネ風味','../img/p-jelly-performance.png',null,'清涼飲料水','pouch'],
  'リポビタンゼリー for Sports':['ゼリー 180g','運動シーン向けのゼリー','../img/p-jelly-sports.png',null,'清涼飲料水','pouch'],
  'リポビタンショット for Sports':['ドリンク 100mL','運動シーン向けのショット','../img/p-shot-sports.png',null,'清涼飲料水','bin'],
@@ -737,7 +737,7 @@ const M = {
  BSFR:['リポビタンZERO','リポビタンD','糖類ゼロで飲み応えのある風味。見えないところでもうひと頑張り。'],
  BSFJ:['リポビタンゼリーVC','リポビタンファイン','ピーチ&マンゴー風味。気軽に続けられるゼリー。'],
  BTPR:['リポビタンD','リポビタンD11','みんなが知っている定番。差し入れやギフトにも選びやすい1本。'],
- BTPJ:['リポビタンゼリー パフォーマンス','リポビタンD','ブドウ糖30g・カフェイン80mg配合のゼリー。みんなの段取りを考える前に。'],
+ BTPJ:['リポビタンゼリー パフォーマンス','リポビタンD','ブドウ糖30g・カフェイン80mg配合のゼリー。みんなで集まって頑張る日の前に。'],
  BTFR:['リポビタンD8','リポビタンD','タウリン1500mg・ローヤルゼリー500mg。友達に渡す「がんばれ」の1本に。'],
  BTFJ:['リポビタンDライト','リポビタンゼリーVC','1本58kcal。一緒に過ごす時間に、気軽に選べる1本。']
 };
@@ -949,7 +949,7 @@ const X = {
   mission:'今週、地道な作業を1つ選んで、友達と「一緒にやる時間」を作る。'},
  BSPR:{sum:'毎日の習慣を崩さず、目標に向けて着実に積み上げるタイプ。派手さはなくても、気づけば誰よりも遠くまで進んでいます。「継続は力なり」を体現する努力の人です。',
   str:['決めたことを毎日続けられる','計画を立てて着実に実行できる','長期的な目標に強い'],
-  weak:['予定が崩れると調子を崩しやすい','休むことに罪悪感を感じがち','自分の成長に気づきにくい'],
+  weak:['予定が崩れると調子を崩しやすい','休むことに罪悪感を覚えがち','自分の成長に気づきにくい'],
   style:['毎日決まった時間に少しずつ進める','安定して成果を出し続ける','計画を見直して、できることから再開する'],
   match:['ATFJ','積み上げの毎日に、楽しい刺激を持ち込んでくれる。'],
   mission:'1週間続いたことを1つ書き出して、自分で自分を認める日を作る。'},
@@ -971,7 +971,7 @@ const X = {
   style:['気が向いたタイミングで少しずつ進める','場の空気をゆるめる癒やし役になる','一度離れて、気分が戻るのを待つ'],
   match:['ATPR','ゆるさを保ったまま、ゴールまで連れていってくれる。'],
   mission:'「これだけは毎日やる」という、1分でできる小さな目標を1つ決める。'},
- BTPR:{sum:'段取りよくメンバーを支え、チームの成果を支えるタイプ。目立つことより、みんなが力を出せる環境をつくることにやりがいを感じます。いないと回らない、チームの要です。',
+ BTPR:{sum:'段取りよくメンバーを支え、チームを成果へ導くタイプ。目立つことより、みんなが力を出せる環境をつくることにやりがいを感じます。いないと回らない、チームの要です。',
   str:['先回りして準備ができる','全体のスケジュールを管理できる','人のために粘り強く動ける'],
   weak:['自分のことを後回しにしがち','頼まれると断れない','感謝されないと疲れがたまりやすい'],
   style:['ノートや資料をまとめて、みんなに共有する','スケジュール管理や連絡役を引き受ける','タスクを整理して、優先順位を決め直す'],
@@ -1444,7 +1444,7 @@ function showResult(code, withMeters){
   if (hasMode){
     const [tn, tw, sleepy] = todayPick(mode); todayName = tn;
     $('tname').textContent = tn; $('twhy').textContent = '今日のモードから選んだ、' + tw;
-    $('tlab').textContent = sleepy ? '寝る前ならこれ' : '今夜はこれ';
+    $('tlab').textContent = mode.doing === 'sleep' ? '寝る前ならこれ' : sleepy ? 'カフェインゼロならこれ' : mode.doing === 'morning' ? '朝ならこれ' : '今夜はこれ';
     $('couponBtn').hidden = !!sleepy; $('couponNote').hidden = !!sleepy;
     $('couponBtn').textContent = loggedIn ? 'クーポンを受け取る(ログイン中・見本)' : '大正製薬IDでログインしてクーポンを受け取る';
     $('twhere').textContent = PR[tn][0] + ' / ' + PR[tn][4];
@@ -1849,7 +1849,7 @@ ANIM.BTPJ = sceneMk({
     '<ellipse cx="200" cy="510" rx="92" ry="20" fill="#3A4354" stroke="#14202E" stroke-width="2.5"/>' +
     '<rect class="lit" x="-600" y="500" width="1600" height="620" fill="url(#lsea)"/><defs><radialGradient id="lsea" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="#7FB8FF" stop-opacity=".55"/><stop offset="1" stop-color="#7FB8FF" stop-opacity="0"/></radialGradient></defs>',
   front: (code, c) => {
-    const bs = [[64, 548, '-40px', '-40px', '#FF8A1F'], [336, 552, '40px', '-50px', '#5BC0FF'], [126, 590, '-110px', '40px', '#7CF2B6'], [276, 594, '110px', '30px', '#FF8AB0']];
+    const bs = [[64, 548, '-26px', '-40px', '#FF8A1F'], [336, 552, '26px', '-50px', '#5BC0FF'], [126, 590, '-80px', '40px', '#7CF2B6'], [276, 594, '80px', '30px', '#FF8AB0']];
     return bs.map((b, i) => '<g class="bt" style="--i:' + i + ';--dx:' + b[2] + ';--dy:' + b[3] + '">' +
         '<path d="M' + (b[0] - 22) + ' ' + b[1] + ' h44 l-8 12 h-28 Z" fill="#E6ECF3" stroke="#14202E" stroke-width="2"/><path d="M' + b[0] + ' ' + b[1] + ' V' + (b[1] - 26) + '" stroke="#14202E" stroke-width="2.5"/>' +
         '<g class="fg" style="--i:' + i + '"><path d="M' + (b[0] + 1) + ' ' + (b[1] - 26) + ' l18 6 l-18 6 Z" fill="' + b[4] + '" stroke="#14202E" stroke-width="1.5"/></g>' +
@@ -1859,7 +1859,7 @@ ANIM.BTPJ = sceneMk({
       '<circle class="pika" cx="200" cy="297" r="200" fill="none" stroke="#FFE98A" stroke-width="10"/><circle class="pika p2" cx="200" cy="297" r="280" fill="none" stroke="#FFF6C8" stroke-width="6"/><circle class="pika p3" cx="200" cy="297" r="360" fill="none" stroke="#FFE98A" stroke-width="4"/>' +
       '<rect class="wfl" x="-600" y="-400" width="1600" height="1520" fill="#FFFBE6"/>' +
       '<circle class="glow" cx="200" cy="297" r="18" fill="#FFE98A"/>' +
-      '<text class="pk" x="300" y="230" text-anchor="middle" font-size="56" fill="#FFE98A" stroke="#14202E" stroke-width="4" paint-order="stroke" style="font-family:var(--display)">ピカーン!</text>' +
+      '<text class="pk" x="250" y="230" text-anchor="middle" font-size="56" fill="#FFE98A" stroke="#14202E" stroke-width="4" paint-order="stroke" style="font-family:var(--display)">ピカーン!</text>' +
       '<g class="ty"><rect x="110" y="168" width="180" height="46" rx="23" fill="#FFFDF7" stroke="#14202E" stroke-width="2.5"/><text x="200" y="199" text-anchor="middle" font-size="22" fill="#D93A26" style="font-family:var(--display)">ありがとう!</text></g>';
   },
   sound: S => {
@@ -1903,7 +1903,7 @@ ANIM.ATFJ = sceneMk({
       '<path d="M-600 560 H1000" stroke="#2A2350" stroke-width="3"/>';
   },
   front: (code, c) => {
-    const fr = [[34, 540, '#5BC0FF', '-8deg'], [82, 560, '#7CF2B6', '6deg'], [318, 560, '#FFD23F', '-6deg'], [366, 540, '#FF8AB0', '8deg'], [-2, 572, '#C9A6FF', '5deg'], [402, 572, '#FF8A1F', '-5deg']];
+    const fr = [[46, 540, '#5BC0FF', '-8deg'], [92, 560, '#7CF2B6', '6deg'], [308, 560, '#FFD23F', '-6deg'], [354, 540, '#FF8AB0', '8deg'], [30, 592, '#C9A6FF', '5deg'], [370, 592, '#FF8A1F', '-5deg']];
     const cols = ['#FF5A8A', '#FFD23F', '#5BC0FF', '#7CF2B6', '#FF8A1F', '#C9A6FF'];
     return '<g class="crowd">' + fr.map((f, i) => '<g class="fan" style="--i:' + i + ';--r:' + f[3] + '">' + miniBottle(f[0], f[1], 1.15, f[2], 'happy') + '</g>').join('') + '</g>' +
       [['わー!', 70, 440, '-10deg'], ['きれい!', 330, 440, '10deg'], ['たまや〜!', 200, 268, '0deg'], ['最高!', 40, 360, '-6deg'], ['すごい!', 356, 362, '6deg']].map((y, i) =>
@@ -2554,7 +2554,7 @@ ANIM.BTFR = sceneMk({
        '@keyframes rin{from{transform:translateX(-260px)}to{transform:none}}' +
        '@keyframes rslow{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(4px) rotate(3deg)}}' +
        '@keyframes rbob{to{transform:translateY(-8px)}}' +
-       '@keyframes rgo{to{transform:translateX(140px)}}' +
+       '@keyframes rgo{to{transform:translateX(118px)}}' +
        '@keyframes rsw{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(-10px,16px)}}' +
        '@keyframes rlane{to{transform:translateX(-24px)}}' +
        '@keyframes csl{0%,100%{opacity:0}30%,70%{opacity:1}}' +
@@ -2629,7 +2629,7 @@ ANIM.BTFJ = sceneMk({
     [[.4, 120, 170, .8, '-10deg'], [.75, 290, 190, 1.0, '8deg'], [1.15, 110, 200, 1.25, '-6deg'], [1.55, 290, 214, 1.5, '6deg']].map(h =>
       '<text class="hf" style="--d:' + h[0] + 's;--s:' + h[3] + ';--r:' + h[4] + ';font-family:var(--display)" x="' + h[1] + '" y="' + h[2] + '" text-anchor="middle" font-size="34" fill="#FFE14A" stroke="#14202E" stroke-width="4" paint-order="stroke">フレー!</text>').join(''),
   front: (code, c) => {
-    const fr = [[62, 500, '#5BC0FF', '-160px', .9, 0], [338, 500, '#7CF2B6', '160px', 1.1, 4], [96, 400, '#FFD23F', '-170px', 1.3, 1], [304, 400, '#C9A6FF', '170px', 1.5, 3], [30, 420, '#FF8A1F', '-120px', 1.65, 0]];
+    const fr = [[68, 500, '#5BC0FF', '-160px', .9, 0], [318, 500, '#7CF2B6', '160px', 1.1, 4], [96, 400, '#FFD23F', '-170px', 1.3, 1], [304, 400, '#C9A6FF', '170px', 1.5, 3], [44, 430, '#FF8A1F', '-120px', 1.65, 0]];
     const cols = ['#FF5A8A', '#FFD23F', '#5BC0FF', '#7CF2B6', '#C9A6FF'];
     return fr.map(f => '<g class="fr" style="--d:' + f[4] + 's;--dx:' + f[3] + ';--w:' + f[5] + '">' + miniBottle(f[0], f[1], 1.2, f[2], 'happy') +
         '<circle cx="' + (f[0] + (f[0] < 200 ? -26 : 26)) + '" cy="' + (f[1] - 30) + '" r="8" fill="' + f[2] + '" stroke="#14202E" stroke-width="1.5"/>' +
