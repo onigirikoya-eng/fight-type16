@@ -1318,11 +1318,14 @@ function bottleSVG(){
     '<g id="mPour"></g>' +
     '<path d="' + BPATH + '" fill="none" stroke="#3A1A08" stroke-width="5"/>' +
     // リポビタンD風のラベル(白地に赤い文字、青い帯)
-    '<rect x="38" y="178" width="124" height="80" fill="#fff" stroke="#3A1A08" stroke-width="4"/>' +
-    '<rect x="38" y="178" width="124" height="10" fill="#1E5BB8"/><rect x="38" y="248" width="124" height="10" fill="#1E5BB8"/>' +
-    '<text id="mLabel" x="100" y="226" text-anchor="middle" font-size="26" fill="#D7261E" style="font-family:var(--display)" letter-spacing="1">TODAY</text>' +
-    '<text x="100" y="242" text-anchor="middle" font-size="10" fill="#1E5BB8" style="font-family:var(--display)" letter-spacing="2">FIGHT TYPE 16</text>' +
-    '<g class="cap" id="mCap" style="transform:translateY(-70px);opacity:0"><rect x="72" y="2" width="56" height="28" rx="5" fill="#E8B33A" stroke="#3A1A08" stroke-width="4"/><path d="M80 9v14M90 9v14M100 9v14M110 9v14M120 9v14" stroke="#B8862A" stroke-width="2"/></g>' +
+    '<rect x="38" y="150" width="124" height="122" fill="#fff" stroke="#3A1A08" stroke-width="4"/>' +
+    '<rect x="40" y="156" width="120" height="2.5" fill="#D7261E"/>' +
+    '<text id="mLabel" x="100" y="196" text-anchor="middle" font-size="30" font-weight="900" fill="#D7261E" stroke="#D7261E" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke" transform="skewX(-10) translate(34 0)" style="font-family:var(--display)" letter-spacing="-1">TODAY</text>' +
+    '<rect x="40" y="206" width="120" height="26" fill="#1E5BB8"/><path d="M40 209 H160 M40 229 H160" stroke="#fff" stroke-width="1.2" opacity=".7"/>' +
+    '<text x="100" y="224" text-anchor="middle" font-size="11" fill="#fff" style="font-family:var(--display)" letter-spacing="2">FIGHT TYPE 16</text>' +
+    '<text x="100" y="248" text-anchor="middle" font-size="9" fill="#1E5BB8" style="font-family:var(--display)" letter-spacing="1.5">MY TONIGHT BOTTLE</text>' +
+    '<rect x="40" y="258" width="120" height="2.5" fill="#D7261E"/>' +
+    '<g class="cap" id="mCap" style="transform:translateY(-70px);opacity:0"><rect x="72" y="2" width="56" height="28" rx="5" fill="#F4F6F8" stroke="#3A1A08" stroke-width="4"/><path d="M78 8v16M83 8v16M88 8v16M93 8v16M98 8v16M103 8v16M108 8v16M113 8v16M118 8v16M123 8v16" stroke="#C9D0D9" stroke-width="2"/><rect x="74" y="4" width="52" height="5" rx="2" fill="#fff"/><rect x="74" y="23" width="52" height="5" fill="#DCE1E7"/></g>' +
     '<g id="mSpk"></g></svg>';
 }
 function drawBottle(animIdx){
