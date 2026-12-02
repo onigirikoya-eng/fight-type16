@@ -768,7 +768,7 @@ function prodPic(box, name){
   else box.innerHTML = genericSVG(name);
 }
 
-function charaSVG(code, hide){
+function charaSVG(code, hide, opts){
   const k = CH[code], c = k.c, O = '#3A1A08', E = '#2A1608';
   const s = 'stroke="'+O+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
   const LX = 48, RX = 72, EY = 92, MY = 106;
@@ -781,7 +781,11 @@ function charaSVG(code, hide){
     one:[[28,108,16,126],[92,104,108,82]],
     wave:[[28,104,14,88],[92,108,104,126]]
   }[k.arm];
-  let armSVG = arms.map(a => '<path d="M'+a[0]+' '+a[1]+' Q'+((a[0]+a[2])/2)+' '+(a[1]+(a[3]>a[1]?-2:6))+' '+a[2]+' '+a[3]+'" fill="none" stroke="'+O+'" stroke-width="5" stroke-linecap="round"/>').join('');
+  // 腕は肩を中心に回せるよう、左右それぞれ別のパーツ(.aL/.aR)にする。透明の四角で回転の中心=肩にそろえる
+  const piv = a => '<rect x="'+(a[0]-40)+'" y="'+(a[1]-40)+'" width="80" height="80" fill="none"/>';
+  let armSVG = arms.map((a, i) => '<g class="'+(i ? 'aR' : 'aL')+'">' + piv(a) + '<path d="M'+a[0]+' '+a[1]+' Q'+((a[0]+a[2])/2)+' '+(a[1]+(a[3]>a[1]?-2:6))+' '+a[2]+' '+a[3]+'" fill="none" stroke="'+O+'" stroke-width="5" stroke-linecap="round"/></g>').join('');
+  // 手に持たせる物(アニメ用)。腕と一緒に回り、さらに持ち物だけ向きを保てるよう .hL/.hR で包む
+  const hold = (opts && opts.hold) ? arms.map((a, i) => { const h = opts.hold[i ? 'R' : 'L']; return h ? '<g class="'+(i ? 'aR' : 'aL')+'">' + piv(a) + '<g class="'+(i ? 'hR' : 'hL')+'"><g transform="translate('+a[2]+' '+a[3]+')">' + h + '</g></g></g>' : ''; }).join('') : '';
   const L = arms[0], R = arms[1];
   // 目
   const eyes = {
@@ -844,7 +848,7 @@ function charaSVG(code, hide){
     '<rect x="28" y="72" width="64" height="6" fill="'+c+'" '+s+'/><rect x="28" y="116" width="64" height="6" fill="'+c+'" '+s+'/>' +
     '<rect x="44" y="6" width="32" height="20" rx="4" fill="#E8B33A" '+s+'/>' +
     '<path d="M50 10 v12 M56 10 v12 M62 10 v12 M68 10 v12" stroke="#B8861E" stroke-width="2"/>' +
-    eyes + cheek + mouth + front + hand +
+    '<g class="eyes">' + eyes + '</g>' + cheek + '<g class="mouth">' + mouth + '</g>' + front + hand + hold +
     '</svg>';
 }
 
@@ -1476,9 +1480,9 @@ function playKyuin(){
 }
 
 // タイプ別の登場アニメ。今は一点突破スナイパー(ASPR)だけ。ほかのタイプは虹色のカットイン
-function charaNest(code, x, y, w, hide){
+function charaNest(code, x, y, w, hide, opts){
   const h = w * 182 / 120;
-  return charaSVG(code, hide).replace('<svg ', '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" ');
+  return charaSVG(code, hide, opts).replace('<svg ', '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" ');
 }
 const ANIM = {
   ASPR: {
@@ -1558,7 +1562,7 @@ function sceneMk(cfg){
       '<defs><radialGradient id="gbg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="' + cfg.bg[0] + '"/><stop offset="1" stop-color="' + cfg.bg[1] + '"/></radialGradient></defs>' +
       '<g class="gshake"><rect x="-600" y="-400" width="1600" height="1520" fill="url(#gbg)"/>' +
         (cfg.back ? cfg.back(code, c) : '') +
-        '<g class="who' + (ch.cls ? ' ' + ch.cls : '') + '">' + charaNest(code, ch.x, ch.y, ch.w, ch.hide) + (ch.over ? ch.over(code) : '') + '</g>' +
+        '<g class="who' + (ch.cls ? ' ' + ch.cls : '') + '">' + charaNest(code, ch.x, ch.y, ch.w, ch.hide, ch.opts) + (ch.over ? ch.over(code) : '') + '</g>' +
         (cfg.front ? cfg.front(code, c) : '') +
         '<text class="gcap" x="200" y="' + (cfg.capY || 96) + '" text-anchor="middle" fill="#fff" font-size="22" style="font-family:var(--display)" letter-spacing="4">' + cfg.cap + '</text>' +
         '<text class="gt0" x="200" y="560" text-anchor="middle" fill="#E6ECF3" font-size="15" style="font-family:var(--body)" letter-spacing="3">あなたの頑張り方は</text>' +
@@ -1801,34 +1805,37 @@ ANIM.ATFJ = sceneMk({
   }
 });
 
-// 積み上げアスリート: 日めくりがパラパラめくれて1→365日、その間ずっとダンベルを上下 → ハンコ → バーベルを頭上へ
+// 積み上げアスリート: 日めくりがパラパラめくれて1→365日、その間ずっと自分の腕でダンベルを上下 → ハンコ → そのまま頭上へ
 ANIM.BSPR = sceneMk({
   hit: 2.65, split: ['積み上げ', 'アスリート'], cap: '', bg: ['#203A1E', '#070F07'],
-  char: {x: 115, y: 312, w: 170, cls: 'lift',
-    // 両手のダンベル(上下する)
-    over: () => '<g class="db l"><rect x="122" y="500" width="30" height="8" rx="3" fill="#9AA6B4" stroke="#14202E" stroke-width="2"/><rect x="116" y="492" width="10" height="24" rx="3" fill="#2B3442" stroke="#14202E" stroke-width="2"/><rect x="148" y="492" width="10" height="24" rx="3" fill="#2B3442" stroke="#14202E" stroke-width="2"/></g>' +
-      '<g class="db r"><rect x="248" y="500" width="30" height="8" rx="3" fill="#9AA6B4" stroke="#14202E" stroke-width="2"/><rect x="242" y="492" width="10" height="24" rx="3" fill="#2B3442" stroke="#14202E" stroke-width="2"/><rect x="274" y="492" width="10" height="24" rx="3" fill="#2B3442" stroke="#14202E" stroke-width="2"/></g>'},
+  // ダンベルはキャラ自身の手に持たせ、腕ごと動かす(腕を新しく描き足さない)
+  char: {x: 115, y: 312, w: 170, cls: 'lift', opts: {hold: {L: '<rect x="-11" y="-3" width="22" height="6" rx="2" fill="#9AA6B4" stroke="#14202E" stroke-width="1.5"/><rect x="-15" y="-8" width="6" height="16" rx="2" fill="#2B3442" stroke="#14202E" stroke-width="1.5"/><rect x="9" y="-8" width="6" height="16" rx="2" fill="#2B3442" stroke="#14202E" stroke-width="1.5"/>', R: '<rect x="-11" y="-3" width="22" height="6" rx="2" fill="#9AA6B4" stroke="#14202E" stroke-width="1.5"/><rect x="-15" y="-8" width="6" height="16" rx="2" fill="#2B3442" stroke="#14202E" stroke-width="1.5"/><rect x="9" y="-8" width="6" height="16" rx="2" fill="#2B3442" stroke="#14202E" stroke-width="1.5"/>'}}},
   css:
     '#anim .k-BSPR .dn{opacity:0;animation:ain .01s var(--a) forwards,aout .01s var(--b) forwards}' +
     '#anim .k-BSPR .dn.last{animation:ain .01s var(--a) forwards}' +
     '#anim .k-BSPR .pg{opacity:0;transform-box:fill-box;transform-origin:50% 0;animation:spage .32s var(--a) ease-in forwards}' +
     '#anim .k-BSPR .stp{opacity:0;transform-origin:center;animation:sstamp .3s 1.85s cubic-bezier(.2,1.6,.4,1) both}' +
-    '#anim .k-BSPR .db{transform-box:view-box;animation:scurl .2s .35s ease-in-out 8 alternate,sraise .45s 2.15s cubic-bezier(.3,0,.2,1.3) forwards}' +
-    '#anim .k-BSPR .db.l{--rx:-34px}#anim .k-BSPR .db.r{--rx:34px}' +
+    // 腕: 肩を軸にカール(8回)→そのままバンザイで頭上へ。ダンベルは逆に回して水平を保つ
+    '#anim .k-BSPR .aL,#anim .k-BSPR .aR,#anim .k-BSPR .hL,#anim .k-BSPR .hR{transform-box:fill-box;transform-origin:50% 50%;animation:acurl .2s .35s ease-in-out 8 alternate,araise .45s 2.15s cubic-bezier(.3,0,.2,1.3) forwards}' +
+    // 頭上へ上げるときは、ゴムのように腕がのびる(太さはそのまま、ダンベルの大きさもそのまま)
+    '#anim .k-BSPR .aL{--c:72deg;--u:132deg;--s:2.4}#anim .k-BSPR .aR{--c:-72deg;--u:-132deg;--s:2.4}' +
+    '#anim .k-BSPR .hL{--c:-72deg;--u:-132deg;--s:.4167}#anim .k-BSPR .hR{--c:72deg;--u:132deg;--s:.4167}' +
+    '#anim .k-BSPR .aL path,#anim .k-BSPR .aR path{vector-effect:non-scaling-stroke;stroke-width:7px}' +
+    '#anim .k-BSPR .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:ablnk .16s 2.0s ease-in-out 2 alternate}' +
     '#anim .k-BSPR .repl{opacity:0;animation:ain .2s .55s forwards,aout .2s 2.0s forwards}' +
     '#anim .k-BSPR .rep{opacity:0;transform-origin:center;animation:apop .2s var(--a) both,aout .05s var(--b) forwards}' +
     '#anim .k-BSPR .rep.last{animation:apop .2s var(--a) both,aout .2s 2.0s forwards}' +
     '#anim .k-BSPR .sw{opacity:0;animation:ssweat .6s var(--a) ease-out forwards}' +
     '#anim .k-BSPR .lift{transform-box:fill-box;transform-origin:50% 100%;animation:aslide .5s cubic-bezier(.2,1.2,.4,1) both,sbob .2s .35s ease-in-out 8 alternate,spush .5s 2.15s cubic-bezier(.3,1.4,.5,1)}' +
-    '#anim .k-BSPR .arms{opacity:0;animation:ain .1s 2.45s forwards}' +
     '#anim .k-BSPR .pl1{opacity:0;transform-origin:center;animation:apop .35s calc(var(--hit) + .05s) both}' +
     '@keyframes spage{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(70px,-90px) rotate(35deg)}}' +
-    '@keyframes scurl{from{transform:none}to{transform:translateY(-48px)}}' +
-    '@keyframes sraise{0%{transform:none}100%{transform:translate(var(--rx),-150px) rotate(0)}}' +
+    '@keyframes acurl{from{transform:none}to{transform:rotate(var(--c))}}' +
+    '@keyframes araise{from{transform:none}to{transform:rotate(var(--u)) scale(var(--s))}}' +
+    '@keyframes ablnk{to{transform:scaleY(.15)}}' +
     '@keyframes ssweat{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),-30px)}}' +
     '@keyframes sbob{to{transform:translateY(4px) scaleY(.97)}}' +
     '@keyframes spush{50%{transform:translateY(8px) scaleY(.94)}}' +
-    '@keyframes slift{0%{transform:none}100%{transform:translateY(-178px)}}',
+    '',
   back: (code, c) => {
     const nums = [1, 3, 7, 14, 30, 50, 80, 100, 150, 200, 250, 300, 365];
     const t0 = .3, dt = .12;
@@ -1848,8 +1855,6 @@ ANIM.BSPR = sceneMk({
     '<text class="repl" x="342" y="430" text-anchor="middle" font-size="12" fill="#C9E6B8" style="font-family:var(--body);font-weight:800" letter-spacing="2">REP</text>' +
     // 汗
     [[.8, 150, '-20px'], [1.4, 252, '22px'], [1.9, 140, '-26px']].map(w => '<path class="sw" style="--a:' + w[0] + 's;--x:' + w[2] + '" d="M' + w[1] + ' 380 c-5 8 -4 13 0 13 c4 0 5 -5 0 -13Z" fill="#8FD3FF" stroke="#14202E" stroke-width="1.5"/>').join('') +
-    // 両手を上げたときの腕(ダンベルを頭上へ)
-    '<g class="arms"><path d="M154 488 Q118 430 104 362" fill="none" stroke="#3A1A08" stroke-width="7" stroke-linecap="round"/><path d="M246 488 Q282 430 296 362" fill="none" stroke="#3A1A08" stroke-width="7" stroke-linecap="round"/></g>' +
     '<text class="pl1" x="200" y="300" text-anchor="middle" font-size="26" fill="#FFE14A" stroke="#14202E" stroke-width="3" paint-order="stroke" style="font-family:var(--display)">今日も +1日</text>',
   sound: S => {
     for (let i = 0; i < 12; i++) S.noise(.42 + i * .12, .05, 'bandpass', 2600 + (i % 3) * 300, 1.4, .28);                   // パラパラ(めくる)
