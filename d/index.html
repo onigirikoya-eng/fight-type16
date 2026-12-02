@@ -1305,17 +1305,23 @@ const MICON = {study:'study', move:'move', sleep:'sleep', morning:'morning', '0'
 const MSHORT = {study:'課題・勉強', move:'運動・バイト', sleep:'寝る前', morning:'1日の始まり', '0':'カフェインまだ', '1':'1杯飲んだ', '2':'2杯以上', y:'カロリー控えめ', n:'カロリー気にしない', usual:'いつもの頑張り', bigger:'ちょっと大きめ', max:'ここ一番'};
 const MCOL = ['#FCE38A', '#F7C948', '#F0A93A', '#E2832B'];
 // 瓶: viewBox 0 0 200 330。中身は y=60(肩)〜314(底)
-const BPATH = 'M78 24h44v38q0 10 22 26q18 14 18 34v178q0 14-14 14H52q-14 0-14-14V122q0-20 18-34q22-16 22-26z';
+const BPATH = 'M76 26h48v24q0 8 18 20q20 14 20 38v192q0 14-14 14H52q-14 0-14-14V108q0-24 20-38q18-12 18-20z';   // リポビタンDの茶色い瓶の形
 const LV = n => 314 - n * 52;   // n問答えたときの液面
 let mStep = 0;
 function bottleSVG(){
   return '<svg viewBox="0 0 200 330" aria-hidden="true"><defs><clipPath id="mbc"><path d="' + BPATH + '"/></clipPath></defs>' +
-    '<path d="' + BPATH + '" fill="#fff"/>' +
-    '<g clip-path="url(#mbc)"><g id="mBands"></g><g id="mBubs"></g></g>' +
+    '<path d="' + BPATH + '" fill="#C98A52"/>' +
+    '<g clip-path="url(#mbc)"><g id="mBands"></g><g id="mBubs"></g>' +
+      // 茶色いガラスの色味と光の反射
+      '<rect x="0" y="0" width="200" height="340" fill="#6B2A08" opacity=".28"/>' +
+      '<rect x="50" y="96" width="12" height="212" rx="6" fill="#fff" opacity=".28"/><rect x="84" y="30" width="6" height="40" rx="3" fill="#fff" opacity=".3"/></g>' +
     '<g id="mPour"></g>' +
     '<path d="' + BPATH + '" fill="none" stroke="#3A1A08" stroke-width="5"/>' +
-    '<rect x="40" y="196" width="120" height="56" fill="#FFF4E0" stroke="#3A1A08" stroke-width="4" opacity=".92"/>' +
-    '<text id="mLabel" x="100" y="232" text-anchor="middle" font-size="22" fill="#3A1A08" style="font-family:var(--display)">TODAY</text>' +
+    // リポビタンD風のラベル(白地に赤い文字、青い帯)
+    '<rect x="38" y="178" width="124" height="80" fill="#fff" stroke="#3A1A08" stroke-width="4"/>' +
+    '<rect x="38" y="178" width="124" height="10" fill="#1E5BB8"/><rect x="38" y="248" width="124" height="10" fill="#1E5BB8"/>' +
+    '<text id="mLabel" x="100" y="226" text-anchor="middle" font-size="26" fill="#D7261E" style="font-family:var(--display)" letter-spacing="1">TODAY</text>' +
+    '<text x="100" y="242" text-anchor="middle" font-size="10" fill="#1E5BB8" style="font-family:var(--display)" letter-spacing="2">FIGHT TYPE 16</text>' +
     '<g class="cap" id="mCap" style="transform:translateY(-70px);opacity:0"><rect x="72" y="2" width="56" height="28" rx="5" fill="#E8B33A" stroke="#3A1A08" stroke-width="4"/><path d="M80 9v14M90 9v14M100 9v14M110 9v14M120 9v14" stroke="#B8862A" stroke-width="2"/></g>' +
     '<g id="mSpk"></g></svg>';
 }
