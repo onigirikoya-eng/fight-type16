@@ -207,6 +207,19 @@ details.more .ana{margin:12px 0 0}
 .pair .prod .pn,.pair .today .tn{font-size:clamp(18px,5vw,22px)}
 .pair .prodrow .ph{flex-basis:72px;height:112px}
 .pair .prod #pwhy{font-size:14px}
+/* ダークモードで文字が消えないように */
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]) .mcard2.on{background:#3A2614}
+:root:not([data-theme="light"]) .login{background:#1D2A39}
+:root:not([data-theme="light"]) .login .lnew{background:transparent;color:#9DB8F2;border-color:#9DB8F2}
+:root:not([data-theme="light"]) .pdcatch{color:#9DB8F2}
+:root:not([data-theme="light"]) .zk.q{color:#9DB8F2;border-color:#5F7FC4}:root:not([data-theme="light"]) .zk.f{color:#A9B5C3;border-color:#4A5A6B}:root:not([data-theme="light"]) .zk.r{color:#FF8A78;border-color:#E0604E}:root:not([data-theme="light"]) .zk.o{color:#F5BA2E;border-color:#B88A20}
+}
+:root[data-theme="dark"] .mcard2.on{background:#3A2614}
+:root[data-theme="dark"] .login{background:#1D2A39}
+:root[data-theme="dark"] .login .lnew{background:transparent;color:#9DB8F2;border-color:#9DB8F2}
+:root[data-theme="dark"] .pdcatch{color:#9DB8F2}
+:root[data-theme="dark"] .zk.q{color:#9DB8F2;border-color:#5F7FC4}:root[data-theme="dark"] .zk.f{color:#A9B5C3;border-color:#4A5A6B}:root[data-theme="dark"] .zk.r{color:#FF8A78;border-color:#E0604E}:root[data-theme="dark"] .zk.o{color:#F5BA2E;border-color:#B88A20}
 </style></head><body>
 <title>FIGHT TYPE 16 | 頑張り方タイプ診断</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1369,7 +1382,7 @@ function renderModeQ(){
     const b = document.createElement('button'); b.type = 'button';
     b.className = 'mcard2' + (odd && k === mq.o.length - 1 ? ' wide' : '') + (mode[mq.k] === v ? ' on' : '');
     b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', mode[mq.k] === v ? 'true' : 'false');
-    b.innerHTML = '<svg viewBox="0 0 40 40" fill="none" stroke="#14202E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + MI[MICON[v]] + '</svg><span>' + l + '</span>';
+    b.innerHTML = '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + MI[MICON[v]] + '</svg><span>' + l + '</span>';
     b.addEventListener('pointerenter', playHover);
     b.addEventListener('click', () => {
       if (g.dataset.lock) return; g.dataset.lock = '1';
