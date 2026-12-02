@@ -833,6 +833,7 @@ function charaSVG(code, hide, opts){
   if (has('fire')) back += '<g stroke="'+c+'" stroke-width="2.6" stroke-linecap="round"><path d="M22 6 v-8 M22 6 l6 -5 M22 6 l-6 -5 M22 6 l7 3 M22 6 l-7 3"/><path d="M100 18 v-7 M100 18 l5 -4 M100 18 l-5 -4 M100 18 l6 3 M100 18 l-6 3"/></g><circle cx="22" cy="6" r="2" fill="'+c+'"/><circle cx="100" cy="18" r="2" fill="'+c+'"/>';
   if (has('stars')) back += '<g fill="'+c+'"><path d="M18 40 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5Z"/><path d="M102 30 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2Z"/><path d="M98 62 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5Z"/></g>';
   if (has('flame')) back += '<g class="fire"><path d="M60 -12 C70 -2 76 2 72 10 L48 10 C44 2 52 -2 54 -8 C56 -3 58 -2 60 -12Z" fill="#FF8A1F" '+s+'/><path d="M60 -2 C64 2 66 5 64 9 H56 C54 5 58 3 60 -2Z" fill="#FFD23F"/></g>';
+  if (has('flame') && opts && opts.bigFire) back += '<g class="fireb"><path d="M46 10 C30 -6 26 -30 38 -52 C40 -38 46 -34 50 -42 C46 -62 54 -80 66 -92 C64 -70 74 -60 78 -66 C90 -44 92 -14 74 10 Z" fill="#FF8A1F" '+s+'/><path d="M52 10 C44 -4 44 -22 50 -32 C52 -22 56 -20 58 -26 C58 -40 62 -50 68 -56 C68 -42 74 -34 76 -38 C80 -20 76 -2 68 10 Z" fill="#FFD23F"/></g>';
 
   if (has('scope')) front += '<circle cx="'+RX+'" cy="'+EY+'" r="10" fill="none" stroke="'+c+'" stroke-width="3.5"/><path d="M'+(RX+10)+' '+EY+' H93" stroke="'+c+'" stroke-width="3.5" stroke-linecap="round"/><path d="M'+RX+' '+(EY-6)+' v-2 M'+RX+' '+(EY+6)+' v2" stroke="'+c+'" stroke-width="1.6"/>';
   if (has('glasses')) front += '<g fill="none" stroke="'+O+'" stroke-width="2.4"><circle cx="'+LX+'" cy="'+EY+'" r="8.5"/><circle cx="'+RX+'" cy="'+EY+'" r="8.5"/><path d="M'+(LX+8.5)+' '+EY+' H'+(RX-8.5)+'"/></g>';
@@ -1641,10 +1642,12 @@ ANIM.ASFR = sceneMk({
     '#anim .k-ASFR .aura{opacity:0;transform-origin:center;animation:saura .5s 1.35s cubic-bezier(.2,1.4,.4,1) forwards,spulse .35s 1.85s ease-in-out infinite alternate}' +
     '#anim .k-ASFR .rays{opacity:0;transform-origin:center;animation:ain .15s 1.35s forwards,srot 3s 1.35s linear infinite}' +
     // 頭の炎そのものがボーンと大きくなる(重ねた別の炎は使わない)
-    '#anim .k-ASFR .fire{transform-box:view-box;transform-origin:60px 10px;animation:fboom .5s 1.35s cubic-bezier(.2,1.7,.4,1) forwards,fflk .11s 1.85s ease-in-out infinite alternate}' +
-    '#anim .k-ASFR .fire path{vector-effect:non-scaling-stroke}' +
-    '@keyframes fboom{0%{transform:none}100%{transform:scale(3.6,5)}}' +
-    '@keyframes fflk{from{transform:scale(3.6,5)}to{transform:scale(3.9,4.6) skewX(4deg)}}' +
+    // 火元はキャップの幅のまま、炎が上へボーンと伸びる
+    '#anim .k-ASFR .fire{animation:aout .05s 1.38s forwards}' +
+    '#anim .k-ASFR .fireb{opacity:0;transform-box:view-box;transform-origin:60px 10px;animation:fbig .45s 1.35s cubic-bezier(.2,1.7,.4,1) forwards,fflk .11s 1.85s ease-in-out infinite alternate}' +
+    '#anim .k-ASFR .fireb path{vector-effect:non-scaling-stroke}' +
+    '@keyframes fbig{0%{opacity:1;transform:scaleY(.12)}100%{opacity:1;transform:none}}' +
+    '@keyframes fflk{from{transform:none}to{transform:scaleY(.9) skewX(5deg)}}' +
     '#anim .k-ASFR .glint{opacity:0;transform-origin:center;animation:sglint .45s 1.38s both}' +
     '#anim .k-ASFR .kak{opacity:0;transform-origin:center;animation:sslam2 .3s 1.42s cubic-bezier(.2,1.6,.4,1) both,aout .2s 1.85s forwards}' +
     '#anim .k-ASFR .red{opacity:0;animation:sred .5s 1.35s ease-out forwards}' +
@@ -2625,6 +2628,7 @@ const N = 'none';
 // 手に持たせる物(手の位置が原点)
 const RIGO = {
   ASPJ: {hold: {R: '<path d="M0 0 L36 -41" stroke="#8A5A34" stroke-width="7" stroke-linecap="round"/><g transform="rotate(46 36 -41)"><rect x="16" y="-52" width="40" height="22" rx="4" fill="#C9D2DE" stroke="#14202E" stroke-width="2.4"/><rect x="16" y="-52" width="8" height="22" rx="2" fill="#9AA6B4" stroke="#14202E" stroke-width="2.4"/></g>'}},
+  ASFR: {bigFire: true},
   ASFJ: {armsFront: true},
   // ゆる継続ハンター: 竿・糸・ウキ・魚を右手に。腕を引くと竿ごと動き、糸が巻かれて魚が上がる
   BSFJ: {hold: {R: '<path d="M0 0 L138 -130" stroke="#8A5A34" stroke-width="4.5" stroke-linecap="round"/><g class="reel" style="transform-origin:138px -130px"><path d="M138 -130 L141 50" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><g class="uki"><circle cx="141" cy="53" r="5" fill="#FF3B30" stroke="#14202E" stroke-width="1.3"/><path d="M136 55 h10" stroke="#fff" stroke-width="1.7"/></g><g class="fishh" style="transform-origin:141px 50px"><g class="fgl"><path d="M179.0 84.0 L197.0 84.0" stroke="#FFE14A" stroke-width="3.5" stroke-linecap="round"/><path d="M173.9 103.0 L189.5 112.0" stroke="#FFE14A" stroke-width="3.5" stroke-linecap="round"/><path d="M160.0 116.9 L169.0 132.5" stroke="#FFE14A" stroke-width="3.5" stroke-linecap="round"/><path d="M141.0 122.0 L141.0 140.0" stroke="#FFE14A" stroke-width="3.5" stroke-linecap="round"/><path d="M122.0 116.9 L113.0 132.5" stroke="#FFE14A" stroke-width="3.5" stroke-linecap="round"/><path d="M108.1 103.0 L92.5 112.0" stroke="#FFE14A" stroke-width="3.5" stroke-linecap="round"/><path d="M103.0 84.0 L85.0 84.0" stroke="#FFE14A" stroke-width="3.5" stroke-linecap="round"/><path d="M108.1 65.0 L92.5 56.0" stroke="#FFE14A" stroke-width="3.5" stroke-linecap="round"/><path d="M122.0 51.1 L113.0 35.5" stroke="#FFE14A" stroke-width="3.5" stroke-linecap="round"/><path d="M141.0 46.0 L141.0 28.0" stroke="#FFE14A" stroke-width="3.5" stroke-linecap="round"/><path d="M160.0 51.1 L169.0 35.5" stroke="#FFE14A" stroke-width="3.5" stroke-linecap="round"/><path d="M173.9 65.0 L189.5 56.0" stroke="#FFE14A" stroke-width="3.5" stroke-linecap="round"/></g><g class="fw" style="transform-origin:141px 52px"><g transform="translate(141 84) rotate(80)"><path d="M-30 0 C-20 -18 18 -18 28 0 C18 18 -20 18 -30 0 Z" fill="#FFD23F" stroke="#8A5A0E" stroke-width="2.2"/><path d="M26 0 L44 -14 L40 0 L44 14 Z" fill="#FFB800" stroke="#8A5A0E" stroke-width="2.2"/><circle cx="-16" cy="-4" r="3" fill="#14202E"/><path d="M-4 -10 q4 10 0 20 M6 -10 q4 10 0 20" fill="none" stroke="#E0A800" stroke-width="2"/></g></g></g></g>'}},
