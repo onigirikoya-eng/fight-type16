@@ -1042,7 +1042,7 @@ function setupShare(){
     const a = document.createElement('a'); a.href = shareImgUrl; a.download = 'fight-type16_' + lastCode + '.png'; document.body.appendChild(a); a.click(); a.remove();
     $('copyMsg').textContent = '画像を保存しました。保存されない場合は、画像を長押しして保存してください。';
   });
-  if (!navigator.share) $('sShareNote').textContent = 'パソコンでは、結果のURLをコピーします';
+  if (!navigator.share) $('sShareNote').hidden = true;
   $('sShare').addEventListener('click', async () => {
     const code = lastCode, s = shareTexts(code), url = typeUrl(code);
     try {
