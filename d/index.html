@@ -1359,9 +1359,15 @@ function drawBottle(animIdx){
     bands.insertAdjacentHTML('beforeend', '<g' + (i === animIdx ? ' class="band"' : '') + '><rect x="0" y="' + top + '" width="200" height="' + (bot - top) + '" fill="' + MCOL[i] + '"/><path d="M0 ' + top + ' q25 -7 50 0 t50 0 t50 0 t50 0" fill="' + MCOL[i] + '" stroke="rgba(255,255,255,.6)" stroke-width="2"/></g>');
   });
   $('mPour').innerHTML = animIdx == null ? '' : '<rect class="pour" x="94" y="-40" width="12" height="' + (LV(animIdx + 1) + 40) + '" rx="6" fill="' + MCOL[animIdx] + '"/>';
+  // 注ぎ終わったら、注いでいる線は必ず消す(端末によってアニメの最後が残り、ストローのように見えるため)
+  clearTimeout(drawBottle.t);
+  if (animIdx != null) drawBottle.t = setTimeout(() => { $('mPour').innerHTML = ''; }, 680);
   $('mBubs').innerHTML = mStep ? Array.from({length: 2 + mStep * 2}, (_, k) => '<circle class="bub" cx="' + (64 + (k * 37) % 76) + '" cy="306" r="' + (3 + k % 3) + '" fill="#fff" style="animation-delay:' + (k * .45).toFixed(2) + 's"/>').join('') : '';
   const done = mStep >= MODE_QS.length;
-  $('mCap').style.transform = done ? 'none' : 'translateY(-70px)'; $('mCap').style.opacity = done ? '1' : '0';
+  // 最後の1問は、注ぎ終わってからキャップを閉める
+  const capT = done && animIdx != null ? 650 : 0;
+  clearTimeout(drawBottle.c);
+  drawBottle.c = setTimeout(() => { $('mCap').style.transform = done ? 'none' : 'translateY(-70px)'; $('mCap').style.opacity = done ? '1' : '0'; }, capT);
   $('mSpk').innerHTML = done ? [[30, 70], [172, 96], [22, 210], [182, 250], [100, -14]].map((q, k) => '<path class="sp" style="animation-delay:' + (.35 + k * .07) + 's" d="M' + q[0] + ' ' + (q[1] - 11) + ' l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5Z" fill="#F5B400"/>').join('') : '';
   // 答えたものの一覧
   $('mAns').innerHTML = MODE_QS.map((q, i) => i < mStep ? '<li><i style="background:' + MCOL[i] + '"></i>' + MSHORT[mode[q.k]] + '</li>' : '<li class="ph">' + (i === mStep ? 'いま選んでいます' : '…') + '</li>').join('');
