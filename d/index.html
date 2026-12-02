@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name="description" content="あなたの頑張り方を16タイプに診断。大学生による企画案です。"><meta property="og:title" content="FIGHT TYPE 16 | 頑張り方タイプ診断"><meta property="og:description" content="あなたの頑張り方は16タイプのどれ? 大学生による企画案です。"><meta property="og:type" content="website"><meta property="og:url" content="https://fight-type16.vercel.app/d/"><meta property="og:image" content="https://fight-type16.vercel.app/c/og/default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta charset=utf8><meta name="description" content="あなたの頑張り方を16タイプに診断。大学生による企画案です。"><meta property="og:title" content="FIGHT TYPE 16 | 頑張り方タイプ診断"><meta property="og:description" content="あなたの頑張り方は16タイプのどれ? 大学生による企画案です。"><meta property="og:type" content="website"><meta property="og:url" content="https://fight-type16.vercel.app/d/"><meta property="og:image" content="https://fight-type16.vercel.app/d/og/default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* ===== v2: 今日のモード / 今日の1本 / クーポン(見本) / 音 ===== */
 .capbtn .capspin{transition:transform .55s cubic-bezier(.5,0,.3,1)}
 .capbtn.open .capspin{transform:rotate(-200deg)}
@@ -737,8 +737,8 @@ function todayPick(m){
 // ===== イメージキャラクター(ボトル擬人化・オリジナル) =====
 // ロゴやラベル文字は描かず、茶色の瓶＋金キャップの汎用ボトルに表情と小物を付けている
 const CH = {
- ASPR:{line:'狙った獲物は逃さない。ファイトも"一発"で決める。', c:'#D93A26', eye:'focus', mo:'flat', acc:['scope'], arm:'down'},
- ASPJ:{line:'こだわりは無限大。締切は…見なかったことにする。', c:'#3A6FD9', eye:'dot', mo:'smile', acc:['phones'], arm:'down'},
+ ASPR:{line:'狙った獲物は逃さない。ファイトも"一発"で決める。', c:'#D93A26', eye:'focus', mo:'flat', acc:['scope','rifle'], arm:'down'},
+ ASPJ:{line:'こだわりは無限大。締切は…見なかったことにする。', c:'#3A6FD9', eye:'dot', mo:'smile', acc:['phones','hammer'], arm:'down'},
  ASFR:{line:'"あと3日"は余裕。"あと3時間"からが本番。', c:'#FF7A1A', eye:'wide', mo:'grin', acc:['flame','band'], arm:'up'},
  ASFJ:{line:'ひらめきは突然やってくる。だいたい夜中の2時に。', c:'#A64CD9', eye:'spark', mo:'o', acc:['shades','mic','stars'], arm:'one'},
  ATPR:{line:'勝ち筋は見えてる。あとはみんなの"やる気筋"を鍛えるだけ。', c:'#1F8A70', eye:'focus', mo:'smirk', acc:['headset','board'], arm:'down'},
@@ -752,7 +752,7 @@ const CH = {
  BTPR:{line:'縁の下の力持ち。ついでにみんなの予定も持ってます。', c:'#2A9D8F', eye:'dot', mo:'smile', acc:['glasses','board'], arm:'down'},
  BTPJ:{line:'迷ったらこっち。いつでもここで点灯中。', c:'#E8A300', eye:'happy', mo:'smile', cheek:1, acc:['rays'], arm:'wave'},
  BTFR:{line:'声援はタダ。だから毎日、大盤振る舞い。', c:'#2364AA', eye:'wide', mo:'grin', acc:['ballcap','whistle'], arm:'one'},
- BTFJ:{line:'ファイト一発!…の前に、まずおやつ一発。', c:'#FF6F91', eye:'happy', mo:'grin', cheek:1, acc:['pom'], arm:'up'}
+ BTFJ:{line:'ファイト一発!…の前に、まずおやつ一発。', c:'#FF6F91', eye:'happy', mo:'grin', cheek:1, acc:['pom','mega'], arm:'up'}
 };
 
 function genericSVG(name){
@@ -768,11 +768,11 @@ function prodPic(box, name){
   else box.innerHTML = genericSVG(name);
 }
 
-function charaSVG(code){
+function charaSVG(code, hide){
   const k = CH[code], c = k.c, O = '#3A1A08', E = '#2A1608';
   const s = 'stroke="'+O+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
   const LX = 48, RX = 72, EY = 92, MY = 106;
-  const has = a => k.acc.indexOf(a) >= 0;
+  const has = a => k.acc.indexOf(a) >= 0 && !(hide && hide.indexOf(a) >= 0);
   let back = '', front = '', hand = '';
   // 腕
   const arms = {
@@ -828,8 +828,11 @@ function charaSVG(code){
   if (has('board')) hand += '<g transform="translate('+(R[2]-8)+','+(R[3]-14)+')"><rect width="18" height="24" rx="2" fill="#F7E7C6" '+s+'/><rect x="5" y="-3" width="8" height="5" rx="1" fill="'+c+'" stroke="'+O+'" stroke-width="1.6"/><path d="M4 8 h10 M4 13 h10 M4 18 h7" stroke="'+c+'" stroke-width="2"/></g>';
   if (has('note')) hand += '<g transform="translate('+(L[2]-10)+','+(L[3]-14)+')"><rect width="16" height="21" rx="2" fill="#fff" '+s+'/><path d="M4 6 h8 M4 11 h8 M4 16 h5" stroke="'+c+'" stroke-width="1.8"/></g>';
   if (has('fan')) hand += '<g transform="translate('+L[2]+','+L[3]+')"><path d="M0 0 L-4 -10" stroke="'+O+'" stroke-width="3"/><circle cx="-6" cy="-20" r="12" fill="'+c+'" '+s+'/><circle cx="-6" cy="-20" r="5" fill="#fff"/></g>';
+  if (has('rifle')) hand += '<g '+s+'><path d="M100 150 L112 150 L110 128 L102 128 Z" fill="#6B4A2B"/><rect x="102" y="62" width="9" height="68" rx="2" fill="#2B3442"/><rect x="104.5" y="22" width="4" height="42" rx="1" fill="#2B3442"/><rect x="94" y="78" width="7" height="24" rx="3" fill="#1C222C"/><circle cx="97.5" cy="78" r="3.5" fill="#9FD6FF" stroke-width="1.6"/></g>';
+  if (has('hammer')) hand += '<g '+s+'><path d="M103 130 L109 100" stroke="#8A5A34" stroke-width="5"/><rect x="97" y="90" width="22" height="11" rx="2" fill="#C9D2DE" transform="rotate(10 108 95)"/></g>';
+  if (has('mega')) hand += '<g '+s+'><path d="M103 88 L110 88 L116 60 L96 60 Z" fill="#fff"/><path d="M96 60 L116 60" stroke="'+c+'" stroke-width="5"/><path d="M100 74 h14" stroke="'+c+'" stroke-width="3"/></g>';
   if (has('mic')) hand += '<g transform="translate('+R[2]+','+R[3]+')"><path d="M0 0 L-9 -12" stroke="#2B3442" stroke-width="5" stroke-linecap="round"/><circle cx="-12" cy="-17" r="7.5" fill="#9AA6B4" '+s+'/><path d="M-17 -19 h10 M-17 -15 h10 M-14 -23 v12 M-10 -23 v12" stroke="#5B6877" stroke-width="1.3"/></g>';
-  if (has('pom')) hand += [L,R].map(a => '<g transform="translate('+a[2]+','+a[3]+')" fill="'+c+'" stroke="'+O+'" stroke-width="2"><circle r="8"/><circle cx="-6" cy="-5" r="5"/><circle cx="6" cy="-5" r="5"/><circle cx="0" cy="-9" r="5"/></g>').join('');
+  if (has('pom')) hand += (has('mega') ? [L] : [L,R]).map(a => '<g transform="translate('+a[2]+','+a[3]+')" fill="'+c+'" stroke="'+O+'" stroke-width="2"><circle r="8"/><circle cx="-6" cy="-5" r="5"/><circle cx="6" cy="-5" r="5"/><circle cx="0" cy="-9" r="5"/></g>').join('');
 
   return '<svg viewBox="0 -20 120 182" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+T[code].n+'のキャラクター">' +
     back +
@@ -1473,9 +1476,9 @@ function playKyuin(){
 }
 
 // タイプ別の登場アニメ。今は一点突破スナイパー(ASPR)だけ。ほかのタイプは虹色のカットイン
-function charaNest(code, x, y, w){
+function charaNest(code, x, y, w, hide){
   const h = w * 182 / 120;
-  return charaSVG(code).replace('<svg ', '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" ');
+  return charaSVG(code, hide).replace('<svg ', '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" ');
 }
 const ANIM = {
   ASPR: {
@@ -1498,7 +1501,7 @@ const ANIM = {
           '<circle class="ring" cx="352" cy="396" r="14" fill="none" stroke="#FFE14A" stroke-width="3"/><circle class="ring r2" cx="352" cy="396" r="14" fill="none" stroke="#fff" stroke-width="2"/>' +
         '</g>' +
         // キャラ+ライフル
-        '<g class="who">' + charaNest(code, 20, 200, 170) +
+        '<g class="who">' + charaNest(code, 20, 200, 170, ['rifle']) +
           '<g stroke="#14202E" stroke-width="2.5" stroke-linejoin="round">' +
             '<path d="M44 392 L96 386 L100 404 L52 412 Z" fill="#6B4A2B"/>' +            // 銃床
             '<rect x="96" y="386" width="120" height="16" rx="3" fill="#2B3442"/>' +       // 本体
@@ -1555,7 +1558,7 @@ function sceneMk(cfg){
       '<defs><radialGradient id="gbg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="' + cfg.bg[0] + '"/><stop offset="1" stop-color="' + cfg.bg[1] + '"/></radialGradient></defs>' +
       '<g class="gshake"><rect x="-600" y="-400" width="1600" height="1520" fill="url(#gbg)"/>' +
         (cfg.back ? cfg.back(code, c) : '') +
-        '<g class="who' + (ch.cls ? ' ' + ch.cls : '') + '">' + charaNest(code, ch.x, ch.y, ch.w) + (ch.over ? ch.over(code) : '') + '</g>' +
+        '<g class="who' + (ch.cls ? ' ' + ch.cls : '') + '">' + charaNest(code, ch.x, ch.y, ch.w, ch.hide) + (ch.over ? ch.over(code) : '') + '</g>' +
         (cfg.front ? cfg.front(code, c) : '') +
         '<text class="gcap" x="200" y="' + (cfg.capY || 96) + '" text-anchor="middle" fill="#fff" font-size="22" style="font-family:var(--display)" letter-spacing="4">' + cfg.cap + '</text>' +
         '<text class="gt0" x="200" y="560" text-anchor="middle" fill="#E6ECF3" font-size="15" style="font-family:var(--body)" letter-spacing="3">あなたの頑張り方は</text>' +
@@ -1779,17 +1782,18 @@ ANIM.BSPR = sceneMk({
     '#anim .k-BSPR .dn.last{animation:ain .01s var(--a) forwards}' +
     '#anim .k-BSPR .pg{opacity:0;transform-box:fill-box;transform-origin:50% 0;animation:spage .32s var(--a) ease-in forwards}' +
     '#anim .k-BSPR .stp{opacity:0;transform-origin:center;animation:sstamp .3s 1.85s cubic-bezier(.2,1.6,.4,1) both}' +
-    '#anim .k-BSPR .db{transform-box:view-box;animation:scurl .2s .35s ease-in-out 8 alternate,sdrop .25s 1.95s ease-in forwards}' +
+    '#anim .k-BSPR .db{transform-box:view-box;animation:scurl .2s .35s ease-in-out 8 alternate,sraise .45s 2.15s cubic-bezier(.3,0,.2,1.3) forwards}' +
+    '#anim .k-BSPR .db.l{--rx:-34px}#anim .k-BSPR .db.r{--rx:34px}' +
     '#anim .k-BSPR .repl{opacity:0;animation:ain .2s .55s forwards,aout .2s 2.0s forwards}' +
     '#anim .k-BSPR .rep{opacity:0;transform-origin:center;animation:apop .2s var(--a) both,aout .05s var(--b) forwards}' +
     '#anim .k-BSPR .rep.last{animation:apop .2s var(--a) both,aout .2s 2.0s forwards}' +
     '#anim .k-BSPR .sw{opacity:0;animation:ssweat .6s var(--a) ease-out forwards}' +
     '#anim .k-BSPR .lift{transform-box:fill-box;transform-origin:50% 100%;animation:aslide .5s cubic-bezier(.2,1.2,.4,1) both,sbob .2s .35s ease-in-out 8 alternate,spush .5s 2.15s cubic-bezier(.3,1.4,.5,1)}' +
-    '#anim .k-BSPR .bar{opacity:0;animation:ain .1s 2.0s forwards,slift .5s 2.15s cubic-bezier(.3,0,.2,1.3) forwards}' +
+    '#anim .k-BSPR .arms{opacity:0;animation:ain .1s 2.45s forwards}' +
     '#anim .k-BSPR .pl1{opacity:0;transform-origin:center;animation:apop .35s calc(var(--hit) + .05s) both}' +
     '@keyframes spage{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(70px,-90px) rotate(35deg)}}' +
     '@keyframes scurl{from{transform:none}to{transform:translateY(-48px)}}' +
-    '@keyframes sdrop{to{opacity:0;transform:translateY(30px)}}' +
+    '@keyframes sraise{0%{transform:none}100%{transform:translate(var(--rx),-150px) rotate(0)}}' +
     '@keyframes ssweat{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),-30px)}}' +
     '@keyframes sbob{to{transform:translateY(4px) scaleY(.97)}}' +
     '@keyframes spush{50%{transform:translateY(8px) scaleY(.94)}}' +
@@ -1813,17 +1817,14 @@ ANIM.BSPR = sceneMk({
     '<text class="repl" x="342" y="430" text-anchor="middle" font-size="12" fill="#C9E6B8" style="font-family:var(--body);font-weight:800" letter-spacing="2">REP</text>' +
     // 汗
     [[.8, 150, '-20px'], [1.4, 252, '22px'], [1.9, 140, '-26px']].map(w => '<path class="sw" style="--a:' + w[0] + 's;--x:' + w[2] + '" d="M' + w[1] + ' 380 c-5 8 -4 13 0 13 c4 0 5 -5 0 -13Z" fill="#8FD3FF" stroke="#14202E" stroke-width="1.5"/>').join('') +
-    // バーベル
-    '<g class="bar"><rect x="70" y="468" width="260" height="10" rx="5" fill="#9AA6B4" stroke="#14202E" stroke-width="2"/>' +
-    '<rect x="52" y="442" width="22" height="62" rx="5" fill="#2B3442" stroke="#14202E" stroke-width="2"/><rect x="326" y="442" width="22" height="62" rx="5" fill="#2B3442" stroke="#14202E" stroke-width="2"/>' +
-    '<rect x="38" y="452" width="16" height="42" rx="4" fill="#2B3442" stroke="#14202E" stroke-width="2"/><rect x="346" y="452" width="16" height="42" rx="4" fill="#2B3442" stroke="#14202E" stroke-width="2"/></g>' +
-    '<text class="pl1" x="200" y="72" text-anchor="middle" font-size="26" fill="#FFE14A" stroke="#14202E" stroke-width="3" paint-order="stroke" style="font-family:var(--display)">今日も +1日</text>',
+    // 両手を上げたときの腕(ダンベルを頭上へ)
+    '<g class="arms"><path d="M154 488 Q118 430 104 362" fill="none" stroke="#3A1A08" stroke-width="7" stroke-linecap="round"/><path d="M246 488 Q282 430 296 362" fill="none" stroke="#3A1A08" stroke-width="7" stroke-linecap="round"/></g>' +
+    '<text class="pl1" x="200" y="300" text-anchor="middle" font-size="26" fill="#FFE14A" stroke="#14202E" stroke-width="3" paint-order="stroke" style="font-family:var(--display)">今日も +1日</text>',
   sound: S => {
     for (let i = 0; i < 12; i++) S.noise(.42 + i * .12, .05, 'bandpass', 2600 + (i % 3) * 300, 1.4, .28);                   // パラパラ(めくる)
     for (let i = 0; i < 4; i++){ S.tone(.55 + i * .4, 200, .08, 'sine', .3); S.noise(.55 + i * .4, .12, 'bandpass', 500, 1, .18); } // ふんっ(1回ごと)
     S.tone(1.85, 120, .2, 'sine', .8, 60); S.noise(1.85, .08, 'lowpass', 800, .7, .6);                                      // ポンッ(ハンコ)
-    S.tone(1.97, 300, .1, 'triangle', .2);                                                                                  // ゴトッ(ダンベルを置く)
-    S.noise(2.15, .5, 'bandpass', 500, .8, .3);                                                                             // ぐぐっ
+        S.noise(2.15, .5, 'bandpass', 500, .8, .3);                                                                             // ぐぐっ
     S.tone(2.65, 330, .6, 'triangle', .25); S.tone(2.65, 497, .5, 'triangle', .18); S.noise(2.65, .12, 'highpass', 2000, .7, .5); // ガシャン
     chime(S, 2.75);
   }
@@ -1832,7 +1833,7 @@ ANIM.BSPR = sceneMk({
 // 没入クラフター: 通知だらけの部屋→ヘッドホンでゾーンに入る→リズムに乗ってトンテンカン→ロボットが完成して動き出す
 ANIM.ASPJ = sceneMk({
   hit: 2.6, split: ['没入', 'クラフター'], cap: '', bg: ['#2E2A44', '#08070F'],
-  char: {x: 22, y: 300, w: 150, cls: 'cr',
+  char: {x: 22, y: 300, w: 150, cls: 'cr', hide: ['hammer'],
     // 手に持ったハンマー(手首を軸に振る)
     over: () => '<g class="ham"><path d="M150 472 L206 418" stroke="#8A5A34" stroke-width="9" stroke-linecap="round"/><rect x="181" y="404" width="50" height="28" rx="5" fill="#C9D2DE" stroke="#14202E" stroke-width="3" transform="rotate(46 206 418)"/><rect x="181" y="404" width="10" height="28" rx="3" fill="#9AA6B4" stroke="#14202E" stroke-width="3" transform="rotate(46 206 418)"/></g>'},
   css:
