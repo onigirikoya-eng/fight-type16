@@ -15,7 +15,7 @@
 .chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 .today{border:2px solid var(--gold);border-radius:14px;padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
-.today .lab{font-size:12px;font-weight:700;color:#9A6B00;letter-spacing:.08em}
+.today .lab{font-size:15px;font-weight:700;color:#9A6B00;letter-spacing:.08em}
 .today .tn{font-family:var(--body);font-weight:800;letter-spacing:.01em;font-size:clamp(22px,6vw,28px);line-height:1.3;margin:0}
 .today .why{margin:0;font-size:14px}
 .today .where{font-size:12px;color:var(--muted)}
@@ -237,7 +237,10 @@ h1,h2,h3{text-wrap:balance;margin:0}
 textarea.cp{width:100%;min-height:150px;font:inherit;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
 /* product */
 .prod{border:2px solid var(--accent);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;background:var(--soft)}
-.prod .lab{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+.pnl{cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:rgba(20,32,46,.25)}
+.pnl::after{content:' ›';font-weight:400;opacity:.5}
+.pnl:hover{text-decoration-color:currentColor}
+.prod .lab{font-size:15px;font-weight:700;color:var(--accent);letter-spacing:.08em}
 .prod .pn{font-family:var(--body);font-weight:800;letter-spacing:.01em;font-size:clamp(22px,6vw,28px);line-height:1.3;margin:0}
 .prod .kind{font-size:13px;color:var(--muted)}
 .prod p{margin:4px 0 0}
@@ -366,7 +369,7 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
 .snsb.ln{background:#06C755}
 .snsb.tt,.snsb.xx,.snsb.th{background:#111}
 .snsb:hover{filter:brightness(1.1)}
-.sharebig{width:100%;min-height:52px;font-size:17px}
+.sharebig{width:100%;min-height:52px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}
 .smore summary{cursor:pointer;font-size:14px;color:var(--muted);padding:4px 0}
 .smore[open] summary{margin-bottom:10px}
 .srow{display:flex;gap:8px;margin-top:10px}.srow>*{flex:1 1 0}
@@ -394,8 +397,10 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
 @media (prefers-reduced-motion:no-preference){.rhero .rcimg{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}.rhero .bubble{animation:pop .5s .15s cubic-bezier(.2,1.4,.4,1) both}.rhero::before{animation:spin 60s linear infinite}}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-.sprev{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:12px;padding:10px}
-.sprev img{width:96px;border-radius:8px;border:1px solid var(--line);background:#fff;flex:0 0 auto}
+.sprev{display:flex;justify-content:center;padding:8px 0 4px}
+.sprev img{width:150px;border-radius:10px;border:1px solid var(--line);background:#fff;transform:rotate(-3deg);box-shadow:0 10px 24px rgba(20,32,46,.16)}
+.sprev img:not([src]){height:266px}
+.snote{margin:0;font-size:12px;text-align:center}
 .sprev .sx{display:flex;flex-direction:column;gap:8px;min-width:0}
 .sprev .sx p{margin:0;font-size:13px;color:var(--muted)}
 .compliance{background:var(--soft);border-radius:12px;padding:12px 14px}
@@ -477,20 +482,19 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
         <div class="prodrow">
           <div class="ph" id="pimgw"><img id="pimg" src="../img/p-d.png" alt=""></div>
           <div class="tx">
-            <h3 class="pn" id="pmain"></h3>
+            <h3 class="pn pnl" id="pmain" role="button" tabindex="0" title="くわしく見る"></h3>
             <span class="kind" id="pkind"></span>
             <p id="pwhy"></p>
           </div>
         </div>
         <div class="buys" id="pbuys"></div>
-        <button class="linkbtn zbtn" id="pDetail" type="button">この商品をくわしく見る</button>
-        <button class="linkbtn zbtn" id="toZukan" type="button">ほかのリポビタンも見る(リポビタン図鑑・全50種類)</button>
+        <button class="linkbtn zbtn" id="toZukan" type="button">ほかのリポビタンも見る</button>
       </div>
       <div class="today" id="todayBox">
         <span class="lab" id="tlab">今夜はこれ</span>
         <div class="prodrow">
           <div class="ph" id="timgw"></div>
-          <div class="tx"><h3 class="tn" id="tname"></h3><p class="why" id="twhy"></p><span class="where" id="twhere"></span></div>
+          <div class="tx"><h3 class="tn pnl" id="tname" role="button" tabindex="0" title="くわしく見る"></h3><p class="why" id="twhy"></p><span class="where" id="twhere"></span></div>
         </div>
         <button class="coupon" id="couponBtn" type="button">大正製薬IDでログインしてクーポンを受け取る</button>
         <p class="cnote" id="couponNote">IDがない人も、その場で無料登録できます(見本)</p>
@@ -510,9 +514,9 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
     </details>
     <section class="share">
       <h3>結果を友達に共有</h3>
-      <div class="sprev"><img id="sPrevImg" alt="あなたのキャラクターの共有画像"><div class="sx"><p>結果のリンクを友達に送れます。リンクを開くと、あなたのキャラのカードが表示されます。</p></div></div>
-      <button class="primary sharebig" id="sShare" type="button">共有する</button>
-      <p class="note" id="sShareNote" style="margin:0">スマホでは、LINE・Instagram・Xなど、入っているアプリから送り先を選べます。</p>
+      <div class="sprev"><img id="sPrevImg" alt="あなたのキャラクターの共有画像"></div>
+      <button class="primary sharebig" id="sShare" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>結果を共有する</button>
+      <p class="note snote" id="sShareNote">LINE・Instagram・Xなどで送れます</p>
       <details class="smore" id="sMore"><summary>ほかの方法で共有</summary>
         <div class="sns">
           <a class="snsb ln" id="sLine" href="#" target="_blank" rel="noopener">LINE</a>
@@ -1038,7 +1042,7 @@ function setupShare(){
     const a = document.createElement('a'); a.href = shareImgUrl; a.download = 'fight-type16_' + lastCode + '.png'; document.body.appendChild(a); a.click(); a.remove();
     $('copyMsg').textContent = '画像を保存しました。保存されない場合は、画像を長押しして保存してください。';
   });
-  if (!navigator.share) $('sShareNote').textContent = 'パソコンでは「共有する」で結果のURLをコピーします。スマホで開くと、LINE・Instagram・Xなどから送り先を選べます。';
+  if (!navigator.share) $('sShareNote').textContent = 'パソコンでは、結果のURLをコピーします';
   $('sShare').addEventListener('click', async () => {
     const code = lastCode, s = shareTexts(code), url = typeUrl(code);
     try {
@@ -1140,6 +1144,7 @@ function renderQ(){
       b.setAttribute('aria-label', label); b.setAttribute('role','radio');
       b.setAttribute('aria-checked', ans[i] === v ? 'true' : 'false');
       if (ans[i] === v) b.classList.add('on');
+      b.addEventListener('pointerenter', playHover);
       b.addEventListener('click', () => {
         playTap(v);
         ans[i] = v;
@@ -1196,7 +1201,7 @@ function openMode(){
     const cs = document.createElement('div'); cs.className = 'chips'; cs.setAttribute('role','radiogroup');
     mq.o.forEach(([v,l]) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = l; b.setAttribute('role','radio'); b.setAttribute('aria-checked','false');
-      b.addEventListener('click', () => { playTap(0); mode[mq.k] = v; cs.querySelectorAll('.chip').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked','false'); }); b.classList.add('on'); b.setAttribute('aria-checked','true'); $('modeGo').disabled = MODE_QS.some(q => !mode[q.k]); });
+      b.addEventListener('pointerenter', playHover); b.addEventListener('click', () => { playTap(0); mode[mq.k] = v; cs.querySelectorAll('.chip').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked','false'); }); b.classList.add('on'); b.setAttribute('aria-checked','true'); $('modeGo').disabled = MODE_QS.some(q => !mode[q.k]); });
       cs.appendChild(b);
     });
     w.append(p, cs); box.appendChild(w);
@@ -1245,7 +1250,7 @@ function showResult(code, withMeters){
     $('tlab').textContent = sleepy ? '寝る前ならこれ' : '今夜はこれ';
     $('couponBtn').hidden = !!sleepy; $('couponNote').hidden = !!sleepy;
     $('couponBtn').textContent = loggedIn ? 'クーポンを受け取る(ログイン中・見本)' : '大正製薬IDでログインしてクーポンを受け取る';
-    $('twhere').textContent = PR[tn][0] + ' / ' + PR[tn][4] + '。' + (sleepy ? 'カフェインゼロの種類はコンビニでは見つからなかったため、クーポンの対象外(店頭調査より)' : 'コンビニ4店中' + STORE[tn] + '店で確認(店頭調査・2026年11月)');
+    $('twhere').textContent = PR[tn][0] + ' / ' + PR[tn][4];
     prodPic($('timgw'), tn);
   }
   const m = $('meters'); m.innerHTML = '';
@@ -1293,22 +1298,22 @@ function buildGrid(){
 
 // ===== キャップを開ける音(Web Audioで合成。音源ファイルは使っていない) =====
 let actx = null, soundOn = true;
-// 回答をタップしたときの「ポコッ」。そう思う側ほど少し高い音(ドレミソラ)
-function playTap(v){
-  if (!soundOn) return;
-  try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    if (actx.state === 'suspended') actx.resume();
-    const t = actx.currentTime + .005, f = [523.25, 587.33, 659.25, 783.99, 880][(v == null ? 0 : v) + 2];
-    const o = actx.createOscillator(), g = actx.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(f * 1.6, t); o.frequency.exponentialRampToValueAtTime(f, t + .05);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .004); g.gain.exponentialRampToValueAtTime(.001, t + .18);
-    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + .2);
-    const o2 = actx.createOscillator(), g2 = actx.createGain();      // キラッとした倍音
-    o2.type = 'triangle'; o2.frequency.value = f * 2;
-    g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(.06, t + .004); g2.gain.exponentialRampToValueAtTime(.001, t + .12);
-    o2.connect(g2); g2.connect(actx.destination); o2.start(t); o2.stop(t + .14);
-  } catch(e){}
+// 回答をタップしたときの「コッ」(木を軽くたたいたような素朴な音)と、カーソルを当てたときの小さな「トッ」
+function tapCtx(){ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; }
+function woodTick(f, g0, d){
+  const c = tapCtx(), t = c.currentTime + .004;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = 'triangle'; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(g0, t + .002); g.gain.exponentialRampToValueAtTime(.001, t + d);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + .02);
+  burst(c, t, .012, 'bandpass', f * 2.5, 3, g0 * .6);
+}
+function playTap(v){ if (!soundOn) return; try { woodTick(760 + (v == null ? 0 : v) * 30, .38, .07); } catch(e){} }
+let hoverAt = 0;
+function playHover(e){
+  if (!soundOn || (e && e.pointerType && e.pointerType !== 'mouse')) return;
+  const now = performance.now(); if (now - hoverAt < 45) return; hoverAt = now;
+  try { woodTick(1500, .07, .03); } catch(err){}
 }
 // 結果のカットイン: 虹色に光って(キュインキュイン)キャラが登場
 function playKyuin(){
@@ -2040,7 +2045,11 @@ $('retry').addEventListener('click', () => { show('intro'); });
 $('toAll').addEventListener('click', () => show('all'));
 $('toAll2').addEventListener('click', () => { show('all'); markZukan(); });
 $('pdClose').addEventListener('click', closeProduct);
-$('pDetail').addEventListener('click', () => { const nm = M[lastCode][0]; const id = Object.keys(ZK_NAME).find(k => ZK_NAME[k] === nm); if (id) openProduct(id); });
+function openByName(nm){ const id = Object.keys(ZK_NAME).find(k => ZK_NAME[k] === nm); if (id) openProduct(id); }
+[['pmain', () => M[lastCode][0]], ['tname', () => todayName]].forEach(([el, nm]) => {
+  $(el).addEventListener('click', () => openByName(nm()));
+  $(el).addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openByName(nm()); } });
+});
 $('pdModal').addEventListener('click', e => { if (e.target.id === 'pdModal') closeProduct(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pdModal').hidden) closeProduct(); });
 $('toZukan').addEventListener('click', () => { show('all'); markZukan(); const z = $('zukanTop'); if (z) z.scrollIntoView({block:'start'}); });
