@@ -9,6 +9,42 @@
 .capbtn.open ~ .fizz i{animation:fz .7s ease-out .42s forwards}
 @keyframes fz{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
 .sndt{margin-top:6px;background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+/* 今日のモード: 選ぶたびに瓶にドリンクが注がれる */
+.mhead{display:flex;align-items:center;justify-content:space-between;margin:2px 0 6px}
+.mtitle{margin:0;font-family:var(--display);font-size:20px;color:var(--ink)}
+.mdots{display:flex;gap:6px}.mdots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:all .25s}.mdots i.on{background:var(--accent)}.mdots i.cur{width:22px;background:var(--accent)}
+.mbot{display:flex;align-items:center;justify-content:center;gap:14px;min-height:196px}
+.mbsvg{width:118px;flex:0 0 auto}.mbsvg svg{width:100%;height:auto;display:block;overflow:visible}
+.mans{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:120px}
+.mans li{font-size:13px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 8px;display:flex;align-items:center;gap:6px;animation:mchip .35s cubic-bezier(.2,1.4,.4,1) both}
+.mans li i{width:12px;height:12px;border-radius:50%;flex:0 0 auto;border:1.5px solid rgba(58,26,8,.6)}
+.mans li.ph{background:none;border-style:dashed;color:var(--muted);font-weight:500;animation:none}
+@keyframes mchip{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.mstage{min-height:300px}
+.mq2{animation:mslide .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes mslide{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.mq2 h2{text-wrap:balance;font-family:var(--display);font-weight:400;font-size:22px;text-align:center;margin:8px 0 14px;line-height:1.35}
+.mcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcard2{background:var(--surface);border:1px solid var(--line);border-radius:16px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;position:relative;padding:10px 6px;transition:transform .12s,border-color .15s,background .15s}
+.mcard2:hover{border-color:var(--accent)}
+.mcard2:active{transform:scale(.96)}
+.mcard2.on{background:#FFF4E0;border:2px solid var(--accent)}
+.mcard2.on::after{content:'✓';position:absolute;top:7px;right:9px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;display:grid;place-items:center}
+.mcard2.wide{grid-column:1/-1;min-height:84px;flex-direction:row;gap:12px}
+.mcard2 svg{width:40px;height:40px}
+.mcard2 small{font-weight:500;font-size:12px;color:var(--muted)}
+.mdone{text-align:center;padding:4px 0 10px;animation:mslide .4s both}
+.mdone b{display:block;font-family:var(--display);font-weight:400;font-size:24px;color:var(--accent)}
+.mdone span{font-size:13px;color:var(--muted)}
+#mBottle .band{transform-box:fill-box;transform-origin:50% 100%;animation:mgrow .55s .18s cubic-bezier(.3,.8,.3,1) both}
+@keyframes mgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+#mBottle .pour{transform-box:fill-box;transform-origin:50% 0;animation:mpour .7s ease-in-out both}
+@keyframes mpour{0%{transform:scaleY(0);opacity:1}30%{transform:scaleY(1);opacity:1}75%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+#mBottle .cap{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+#mBottle .bub{animation:mbub 2.2s linear infinite;opacity:0}
+@keyframes mbub{0%{opacity:0;transform:translateY(0)}15%{opacity:.75}100%{opacity:0;transform:translateY(-120px)}}
+#mBottle .sp{opacity:0;transform-box:fill-box;transform-origin:center;animation:apop .4s both}
+#mode .lnav .ghost{white-space:nowrap}
 .mode .mq{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
 .mode .mq p{margin:0 0 10px;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -455,9 +491,10 @@ details.how ul{margin:8px 0 0;padding-left:1.2em}
   </section>
 
   <section id="mode" class="mode" hidden>
-    <h2 style="font-family:var(--display);font-weight:400;font-size:24px;margin-bottom:6px">今日のモード</h2>
-    <p class="note" style="margin:0 0 14px">今日のあなたに合う1本を選ぶための質問です。</p>
-    <div id="modeQs"></div>
+    <div class="mhead"><p class="mtitle">今日の1本をつくろう</p><div class="mdots" id="mDots"></div></div>
+    <div class="mbot"><div class="mbsvg" id="mBottle"></div><ul class="mans" id="mAns"></ul></div>
+    <div class="mstage" id="mStage"></div>
+    <div class="mdone" id="mDone" hidden><b>今日の1本、完成!</b><span>この1本と、あなたのタイプを見てみよう</span></div>
     <div class="lnav"><button class="ghost" id="modeBack" type="button">最初から</button><button class="primary" id="modeGo" type="button" disabled>結果を見る</button></div>
   </section>
 
@@ -1192,21 +1229,112 @@ function finish(){
 }
 
 let pendingCode = null, mode = {}, todayName = null;
-function openMode(){
-  mode = {};
-  const box = $('modeQs'); box.innerHTML = '';
-  MODE_QS.forEach(mq => {
-    const w = document.createElement('div'); w.className = 'mq';
-    const p = document.createElement('p'); p.textContent = mq.q;
-    const cs = document.createElement('div'); cs.className = 'chips'; cs.setAttribute('role','radiogroup');
-    mq.o.forEach(([v,l]) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = l; b.setAttribute('role','radio'); b.setAttribute('aria-checked','false');
-      b.addEventListener('pointerenter', playHover); b.addEventListener('click', () => { playTap(0); mode[mq.k] = v; cs.querySelectorAll('.chip').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked','false'); }); b.classList.add('on'); b.setAttribute('aria-checked','true'); $('modeGo').disabled = MODE_QS.some(q => !mode[q.k]); });
-      cs.appendChild(b);
-    });
-    w.append(p, cs); box.appendChild(w);
+// 選択肢のアイコン
+const MI = {
+ study:'<path d="M6 9h11a3 3 0 0 1 3 3v19a2 2 0 0 0-2-2H6z M34 9H23a3 3 0 0 0-3 3v19a2 2 0 0 1 2-2h12z"/>',
+ move:'<circle cx="25" cy="7" r="3.5"/><path d="M11 18l7-5 7 3 5 7M18 13l-3 12 7 5-2 8M15 25l-7 5"/>',
+ sleep:'<path d="M28 25A12 12 0 0 1 16 8a12 12 0 1 0 12 17z"/><path d="M30 7v5M27.5 9.5h5"/>',
+ morning:'<circle cx="20" cy="22" r="7"/><path d="M20 6v4M7 22H3M37 22h-4M10 12l2.5 2.5M30 12l-2.5 2.5M5 33h30"/>',
+ c0:'<path d="M9 14h19v10a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8z M28 17h3a4 4 0 0 1 0 8h-3"/><path d="M14 6v3M19 5v4" stroke-dasharray="2 3"/>',
+ c1:'<path d="M9 14h19v10a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8z M28 17h3a4 4 0 0 1 0 8h-3"/><path d="M14 4c-2 3 2 4 0 7M20 4c-2 3 2 4 0 7"/>',
+ c2:'<path d="M4 16h14v8a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z M20 12h14v12a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z"/>',
+ caly:'<path d="M20 5l12 6v10c0 8-5 12-12 14C13 33 8 29 8 21V11z"/><path d="M15 20h10"/>',
+ caln:'<path d="M12 20l6 6 11-12"/><circle cx="20" cy="20" r="15"/>',
+ usual:'<path d="M20 34c-6 0-9-4-8-9 1-4 5-6 4-11 4 2 6 6 6 9 1-2 2-3 2-5 3 3 4 6 4 9 0 4-3 7-8 7z"/>',
+ bigger:'<path d="M14 34c-5 0-7-3-6-7 1-3 4-5 3-9 3 2 5 5 5 7M26 34c-6 0-9-4-8-9 1-4 5-6 4-11 4 2 6 6 6 9 1-2 2-3 2-5 3 3 4 6 4 9 0 4-3 7-8 7z"/>',
+ max:'<path d="M20 37c-9 0-13-6-12-13 1-6 7-9 6-16 6 3 9 9 9 13 2-3 3-5 3-8 5 5 6 9 6 13 0 6-5 11-12 11z"/><path d="M20 37c-3 0-5-2-4-5 0-2 3-3 2-6 3 2 5 4 5 7 0 2-1 4-3 4z"/>'
+};
+const MICON = {study:'study', move:'move', sleep:'sleep', morning:'morning', '0':'c0', '1':'c1', '2':'c2', y:'caly', n:'caln', usual:'usual', bigger:'bigger', max:'max'};
+const MSHORT = {study:'課題・勉強', move:'運動・バイト', sleep:'寝る前', morning:'1日の始まり', '0':'カフェインまだ', '1':'1杯飲んだ', '2':'2杯以上', y:'カロリー控えめ', n:'カロリー気にしない', usual:'いつもの頑張り', bigger:'ちょっと大きめ', max:'ここ一番'};
+const MCOL = ['#FCE38A', '#F7C948', '#F0A93A', '#E2832B'];
+// 瓶: viewBox 0 0 200 330。中身は y=60(肩)〜314(底)
+const BPATH = 'M78 24h44v38q0 10 22 26q18 14 18 34v178q0 14-14 14H52q-14 0-14-14V122q0-20 18-34q22-16 22-26z';
+const LV = n => 314 - n * 52;   // n問答えたときの液面
+let mStep = 0;
+function bottleSVG(){
+  return '<svg viewBox="0 0 200 330" aria-hidden="true"><defs><clipPath id="mbc"><path d="' + BPATH + '"/></clipPath></defs>' +
+    '<path d="' + BPATH + '" fill="#fff"/>' +
+    '<g clip-path="url(#mbc)"><g id="mBands"></g><g id="mBubs"></g></g>' +
+    '<g id="mPour"></g>' +
+    '<path d="' + BPATH + '" fill="none" stroke="#3A1A08" stroke-width="5"/>' +
+    '<rect x="40" y="196" width="120" height="56" fill="#FFF4E0" stroke="#3A1A08" stroke-width="4" opacity=".92"/>' +
+    '<text id="mLabel" x="100" y="232" text-anchor="middle" font-size="22" fill="#3A1A08" style="font-family:var(--display)">TODAY</text>' +
+    '<g class="cap" id="mCap" style="transform:translateY(-70px);opacity:0"><rect x="72" y="2" width="56" height="28" rx="5" fill="#E8B33A" stroke="#3A1A08" stroke-width="4"/><path d="M80 9v14M90 9v14M100 9v14M110 9v14M120 9v14" stroke="#B8862A" stroke-width="2"/></g>' +
+    '<g id="mSpk"></g></svg>';
+}
+function drawBottle(animIdx){
+  const bands = $('mBands'); bands.innerHTML = '';
+  MODE_QS.forEach((q, i) => { if (i >= mStep) return;
+    const top = LV(i + 1), bot = i === 0 ? 330 : LV(i);
+    bands.insertAdjacentHTML('beforeend', '<g' + (i === animIdx ? ' class="band"' : '') + '><rect x="0" y="' + top + '" width="200" height="' + (bot - top) + '" fill="' + MCOL[i] + '"/><path d="M0 ' + top + ' q25 -7 50 0 t50 0 t50 0 t50 0" fill="' + MCOL[i] + '" stroke="rgba(255,255,255,.6)" stroke-width="2"/></g>');
   });
-  $('modeGo').disabled = true;
+  $('mPour').innerHTML = animIdx == null ? '' : '<rect class="pour" x="94" y="-40" width="12" height="' + (LV(animIdx + 1) + 40) + '" rx="6" fill="' + MCOL[animIdx] + '"/>';
+  $('mBubs').innerHTML = mStep ? Array.from({length: 2 + mStep * 2}, (_, k) => '<circle class="bub" cx="' + (64 + (k * 37) % 76) + '" cy="306" r="' + (3 + k % 3) + '" fill="#fff" style="animation-delay:' + (k * .45).toFixed(2) + 's"/>').join('') : '';
+  const done = mStep >= MODE_QS.length;
+  $('mCap').style.transform = done ? 'none' : 'translateY(-70px)'; $('mCap').style.opacity = done ? '1' : '0';
+  $('mSpk').innerHTML = done ? [[30, 70], [172, 96], [22, 210], [182, 250], [100, -14]].map((q, k) => '<path class="sp" style="animation-delay:' + (.35 + k * .07) + 's" d="M' + q[0] + ' ' + (q[1] - 11) + ' l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5Z" fill="#F5B400"/>').join('') : '';
+  // 答えたものの一覧
+  $('mAns').innerHTML = MODE_QS.map((q, i) => i < mStep ? '<li><i style="background:' + MCOL[i] + '"></i>' + MSHORT[mode[q.k]] + '</li>' : '<li class="ph">' + (i === mStep ? 'いま選んでいます' : '…') + '</li>').join('');
+  $('mDots').innerHTML = MODE_QS.map((q, i) => '<i class="' + (i < mStep ? 'on' : i === mStep ? 'cur' : '') + '"></i>').join('');
+}
+function renderModeQ(){
+  const st = $('mStage'), done = mStep >= MODE_QS.length;
+  $('mDone').hidden = !done; $('modeGo').disabled = !done;
+  $('modeBack').textContent = mStep > 0 ? '戻る' : '最初から';
+  st.style.minHeight = done ? '0' : '';
+  if (done){ st.innerHTML = ''; return; }
+  const mq = MODE_QS[mStep], odd = mq.o.length % 2 === 1;
+  st.innerHTML = '';
+  const w = document.createElement('div'); w.className = 'mq2';
+  const h = document.createElement('h2'); h.textContent = mq.q;
+  const g = document.createElement('div'); g.className = 'mcards'; g.setAttribute('role', 'radiogroup');
+  mq.o.forEach(([v, l], k) => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'mcard2' + (odd && k === mq.o.length - 1 ? ' wide' : '') + (mode[mq.k] === v ? ' on' : '');
+    b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', mode[mq.k] === v ? 'true' : 'false');
+    b.innerHTML = '<svg viewBox="0 0 40 40" fill="none" stroke="#14202E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + MI[MICON[v]] + '</svg><span>' + l + '</span>';
+    b.addEventListener('pointerenter', playHover);
+    b.addEventListener('click', () => {
+      if (g.dataset.lock) return; g.dataset.lock = '1';
+      playTap(0); mode[mq.k] = v;
+      g.querySelectorAll('.mcard2').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+      b.classList.add('on'); b.setAttribute('aria-checked', 'true');
+      const i = mStep; mStep++; playPour(i);
+      drawBottle(i);
+      setTimeout(() => {
+        if (mStep >= MODE_QS.length){ playCapOn(); }
+        renderModeQ();
+      }, 650);
+    });
+    g.appendChild(b);
+  });
+  w.append(h, g); st.appendChild(w);
+}
+function playPour(i){
+  if (!soundOn) return;
+  try {
+    const c = tapCtx(), t0 = c.currentTime + .05;
+    burst(c, t0, .5, 'lowpass', 700, .7, .18);                                         // ザー
+    for (let k = 0; k < 7; k++){                                                       // トポポ
+      const t = t0 + .08 + k * .07 + Math.random() * .02, o = c.createOscillator(), g = c.createGain(), f = 380 + i * 60 + k * 40 + Math.random() * 60;
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.8, t + .05);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .005); g.gain.exponentialRampToValueAtTime(.001, t + .07);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .09);
+    }
+  } catch(e){}
+}
+function playCapOn(){
+  if (!soundOn) return;
+  try {
+    woodTick(1100, .45, .06); setTimeout(() => { try { woodTick(1600, .3, .05); } catch(e){} }, 90);   // キュッ・カチッ
+    const c = tapCtx(), t = c.currentTime + .25;
+    [784, 988, 1175, 1568].forEach((f, k) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t + k * .07); g.gain.linearRampToValueAtTime(.12, t + k * .07 + .01); g.gain.exponentialRampToValueAtTime(.001, t + k * .07 + .4); o.connect(g); g.connect(c.destination); o.start(t + k * .07); o.stop(t + k * .07 + .45); });
+  } catch(e){}
+}
+function openMode(){
+  mode = {}; mStep = 0;
+  $('mBottle').innerHTML = bottleSVG();
+  drawBottle(null); renderModeQ();
   show('mode');
 }
 
@@ -2017,7 +2145,10 @@ $('start').addEventListener('click', () => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return setTimeout(go, 300);
   btn.classList.add('open'); setTimeout(go, 1000);
 });
-$('modeBack').addEventListener('click', () => { show('intro'); });
+$('modeBack').addEventListener('click', () => {
+  if (mStep === 0){ show('intro'); return; }
+  mStep--; delete mode[MODE_QS[mStep].k]; drawBottle(null); renderModeQ();
+});
 $('modeGo').addEventListener('click', () => { showResult(pendingCode, true); cutIn(pendingCode); });
 let loggedIn = false;   // 見本用: ログインした想定かどうか(ページを開いている間だけ)
 function giveCoupon(isNew){
